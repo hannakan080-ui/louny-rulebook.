@@ -1,0 +1,2040 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=5.0" />
+  <title>LOUNY — OFFICIAL RULEBOOK | 1956 ARCHIVE</title>
+
+  <!-- Google Fonts: Oswald (Display), Inter (Body), Cormorant Garamond (Editorial Accents) -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;0,700;1,400;1,600;1,700&family=Inter:wght@400;500;600;700&family=Oswald:wght@400;500;600;700&display=swap" rel="stylesheet" />
+
+  <!-- Tailwind CSS -->
+  <script src="https://cdn.tailwindcss.com"></script>
+
+  <!-- Tailwind Custom Configuration -->
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            ink: '#171717',
+            paper: '#F0EEE9',
+            burgundy: '#762B35',
+            ash: '#A6A39E',
+            paperDark: '#E5E2DC',
+          },
+          fontFamily: {
+            display: ['"Oswald"', 'sans-serif'],
+            sans: ['"Inter"', 'Helvetica', 'Arial', 'sans-serif'],
+            serif: ['"Cormorant Garamond"', 'Georgia', 'serif'],
+          },
+        },
+      },
+    };
+  </script>
+
+  <style>
+    /* Strict Editorial / Brutalist Design System */
+    * {
+      border-radius: 0 !important;
+      box-sizing: border-box;
+    }
+
+    html {
+      scroll-behavior: smooth;
+      background-color: #F0EEE9;
+      color: #171717;
+      font-family: 'Inter', Helvetica, Arial, sans-serif;
+      overflow-x: hidden;
+    }
+
+    body {
+      background-color: #F0EEE9;
+      color: #171717;
+      margin: 0;
+      padding: 0;
+      overflow-x: hidden;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    /* Subtle vintage paper grain overlay */
+    .paper-grain::before {
+      content: "";
+      position: fixed;
+      inset: 0;
+      pointer-events: none;
+      z-index: 9998;
+      opacity: 0.03;
+      background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noiseFilter'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noiseFilter)'/%3E%3C/svg%3E");
+    }
+
+    /* Archival Grayscale Photography Treatment */
+    .archival-photo {
+      filter: grayscale(100%) contrast(118%) brightness(96%);
+      transition: filter 0.4s ease, transform 0.6s cubic-bezier(0.16, 1, 0.3, 1);
+    }
+
+    .photo-frame:hover .archival-photo {
+      filter: grayscale(100%) contrast(125%) brightness(100%);
+      transform: scale(1.015);
+    }
+
+    /* Page View Transitions */
+    .page-view {
+      display: none;
+      opacity: 0;
+      transform: translateY(6px);
+      transition: opacity 0.28s ease, transform 0.28s ease;
+    }
+
+    .page-view.active {
+      display: block;
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    /* Accordion Smooth Transitions */
+    .accordion-body {
+      display: grid;
+      grid-template-rows: 0fr;
+      transition: grid-template-rows 0.28s cubic-bezier(0.16, 1, 0.3, 1);
+    }
+
+    .accordion-item.open .accordion-body {
+      grid-template-rows: 1fr;
+    }
+
+    .accordion-inner {
+      overflow: hidden;
+    }
+
+    .accordion-icon {
+      transition: transform 0.25s ease;
+    }
+
+    .accordion-item.open .accordion-icon {
+      transform: rotate(45deg);
+    }
+
+    /* Section Highlight Flash on Jump */
+    @keyframes sectionFlash {
+      0% { background-color: rgba(118, 43, 53, 0.18); }
+      100% { background-color: transparent; }
+    }
+
+    .section-flash {
+      animation: sectionFlash 1.6s ease-out;
+    }
+
+    /* Custom Scrollbar */
+    ::-webkit-scrollbar {
+      width: 6px;
+      height: 6px;
+    }
+    ::-webkit-scrollbar-track {
+      background: #F0EEE9;
+      border-left: 1px solid #171717;
+    }
+    ::-webkit-scrollbar-thumb {
+      background: #171717;
+    }
+    ::-webkit-scrollbar-thumb:hover {
+      background: #762B35;
+    }
+
+    /* Search Highlight Mark */
+    mark.editorial-mark {
+      background-color: #762B35;
+      color: #F0EEE9;
+      padding: 0 3px;
+    }
+
+    /* Sticky offsets */
+    .scroll-target {
+      scroll-margin-top: 112px;
+    }
+    @media (min-width: 1024px) {
+      .scroll-target {
+        scroll-margin-top: 84px;
+      }
+    }
+  </style>
+</head>
+<body class="paper-grain selection:bg-burgundy selection:text-paper">
+
+  <!-- =====================================================================
+       GLOBAL TOP NAVIGATION BAR
+  ====================================================================== -->
+  <header class="sticky top-0 z-50 bg-paper border-b border-ink">
+    <!-- Micro Top Technical Bar (Desktop & Tablet) -->
+    <div class="hidden sm:flex items-center justify-between px-4 lg:px-8 py-1 border-b border-ink/20 text-[10px] tracking-[0.18em] uppercase text-ink/70 font-sans">
+      <span>ARCHIVE EDITION // VOL. I — 1956</span>
+      <span>ALTERNATIVE HISTORY ROLEPLAY COMMUNITY</span>
+      <span>DOC. CONTROL: @LOUNY_JU_BOT</span>
+    </div>
+
+    <!-- Main Navigation Row -->
+    <div class="flex items-center justify-between px-4 lg:px-8 h-14 lg:h-16">
+      <!-- Brand Identity -->
+      <button onclick="navigateTo('home')" class="flex items-baseline gap-2.5 text-left group focus:outline-none">
+        <span class="font-display font-bold text-2xl lg:text-3xl tracking-tight text-ink group-hover:text-burgundy transition-colors">LOUNY</span>
+        <span class="font-serif italic text-sm lg:text-base text-burgundy font-semibold tracking-wide">1956 Rulebook</span>
+      </button>
+
+      <!-- Desktop Primary Navigation Tabs -->
+      <nav aria-label="Глобальная навигация" class="hidden lg:flex items-center h-full border-l border-ink/20">
+        <button data-nav="home" onclick="navigateTo('home')" class="nav-tab h-full px-5 font-display text-sm tracking-[0.12em] uppercase border-r border-ink/20 transition-colors flex items-center gap-2">
+          <span class="text-[10px] font-sans opacity-60">00</span> RULEBOOK
+        </button>
+        <button data-nav="doc1" onclick="navigateTo('doc1')" class="nav-tab h-full px-5 font-display text-sm tracking-[0.12em] uppercase border-r border-ink/20 transition-colors flex items-center gap-2">
+          <span class="text-[10px] font-sans opacity-60">01</span> ACTIVITY &amp; REST
+        </button>
+        <button data-nav="doc2" onclick="navigateTo('doc2')" class="nav-tab h-full px-5 font-display text-sm tracking-[0.12em] uppercase border-r border-ink/20 transition-colors flex items-center gap-2">
+          <span class="text-[10px] font-sans opacity-60">02</span> COMMUNITY RULES
+        </button>
+        <button data-nav="doc3" onclick="navigateTo('doc3')" class="nav-tab h-full px-5 font-display text-sm tracking-[0.12em] uppercase border-r border-ink/20 transition-colors flex items-center gap-2">
+          <span class="text-[10px] font-sans opacity-60">03</span> GAMEPLAY &amp; POSTING
+        </button>
+      </nav>
+
+      <!-- Right Actions: Search + Mobile Menu Button -->
+      <div class="flex items-center gap-2">
+        <button onclick="openSearch()" aria-label="Поиск по правилам" class="flex items-center gap-2 px-3 py-2 border border-ink bg-paper hover:bg-ink hover:text-paper transition-colors text-xs font-display tracking-[0.12em] uppercase">
+          <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+            <circle cx="11" cy="11" r="7"></circle>
+            <line x1="21" y1="21" x2="16.65" y2="16.65"></line>
+          </svg>
+          <span>ПОИСК</span>
+          <span class="hidden md:inline-block text-[10px] font-sans px-1 border border-current opacity-60">/</span>
+        </button>
+
+        <button id="mobileMenuBtn" onclick="toggleMobileMenu()" aria-label="Меню разделов" class="lg:hidden flex items-center gap-1.5 px-3 py-2 border border-ink bg-ink text-paper text-xs font-display tracking-[0.12em] uppercase">
+          <span id="mobileMenuLabel">МЕНЮ</span>
+          <svg id="mobileMenuIcon" class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+            <line x1="3" y1="6" x2="21" y2="6"></line>
+            <line x1="3" y1="12" x2="21" y2="12"></line>
+            <line x1="3" y1="18" x2="21" y2="18"></line>
+          </svg>
+        </button>
+      </div>
+    </div>
+
+    <!-- Mobile Navigation Drawer -->
+    <div id="mobileDrawer" class="hidden lg:hidden bg-paper border-t border-ink">
+      <div class="grid grid-cols-1 divide-y divide-ink/20">
+        <button data-nav-mobile="home" onclick="navigateTo('home'); toggleMobileMenu(false);" class="mobile-nav-tab flex items-center justify-between px-4 py-3.5 text-left font-display text-base tracking-[0.1em] uppercase">
+          <span><span class="text-burgundy mr-2 text-xs font-sans">00</span> RULEBOOK — ГЛАВНАЯ</span>
+          <span class="text-xs font-sans opacity-60">→</span>
+        </button>
+        <button data-nav-mobile="doc1" onclick="navigateTo('doc1'); toggleMobileMenu(false);" class="mobile-nav-tab flex items-center justify-between px-4 py-3.5 text-left font-display text-base tracking-[0.1em] uppercase">
+          <span><span class="text-burgundy mr-2 text-xs font-sans">01</span> ACTIVITY &amp; REST</span>
+          <span class="text-xs font-sans opacity-60">→</span>
+        </button>
+        <button data-nav-mobile="doc2" onclick="navigateTo('doc2'); toggleMobileMenu(false);" class="mobile-nav-tab flex items-center justify-between px-4 py-3.5 text-left font-display text-base tracking-[0.1em] uppercase">
+          <span><span class="text-burgundy mr-2 text-xs font-sans">02</span> COMMUNITY RULES</span>
+          <span class="text-xs font-sans opacity-60">→</span>
+        </button>
+        <button data-nav-mobile="doc3" onclick="navigateTo('doc3'); toggleMobileMenu(false);" class="mobile-nav-tab flex items-center justify-between px-4 py-3.5 text-left font-display text-base tracking-[0.1em] uppercase">
+          <span><span class="text-burgundy mr-2 text-xs font-sans">03</span> GAMEPLAY &amp; POSTING</span>
+          <span class="text-xs font-sans opacity-60">→</span>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <!-- =====================================================================
+       MOBILE STICKY DOCUMENT TABLE OF CONTENTS BAR (Visible on Doc Pages)
+  ====================================================================== -->
+  <div id="mobileTocBar" class="hidden lg:hidden sticky top-14 z-40 bg-ink text-paper border-b border-ink">
+    <button onclick="toggleMobileToc()" class="w-full px-4 py-2.5 flex items-center justify-between text-xs font-display tracking-[0.14em] uppercase">
+      <span class="flex items-center gap-2 truncate">
+        <span class="w-2 h-2 bg-burgundy inline-block shrink-0"></span>
+        <span id="mobileActiveSectionLabel" class="truncate">СОДЕРЖАНИЕ ДОКУМЕНТА</span>
+      </span>
+      <span id="mobileTocArrow" class="ml-2 font-sans text-[11px] shrink-0">РАЗДЕЛЫ ▾</span>
+    </button>
+    <div id="mobileTocDropdown" class="hidden bg-paper text-ink border-t border-ink max-h-[60vh] overflow-y-auto divide-y divide-ink/15">
+      <!-- Populated dynamically per document -->
+    </div>
+  </div>
+
+  <!-- =====================================================================
+       MAIN CONTENT CONTAINER
+  ====================================================================== -->
+  <main id="mainContent" class="min-h-screen">
+
+    <!-- ===================================================================
+         SCREEN 1: RULEBOOK (EDITORIAL MAGAZINE COVER & INDEX)
+    ==================================================================== -->
+    <section id="view-home" class="page-view active">
+      <!-- Magazine Cover Masthead -->
+      <div class="border-b border-ink">
+        <div class="max-w-[1440px] mx-auto px-4 lg:px-8 pt-6 pb-8 lg:pt-10 lg:pb-12">
+          <!-- Top Editorial Metadata Row -->
+          <div class="flex flex-wrap items-center justify-between gap-2 pb-4 mb-6 border-b border-ink/30 text-[11px] uppercase tracking-[0.16em] text-ink/80">
+            <div class="flex items-center gap-3">
+              <span class="px-2 py-0.5 bg-burgundy text-paper font-display tracking-[0.14em]">OFFICIAL RULEBOOK</span>
+              <span>ISSUE № 01 / 1956</span>
+            </div>
+            <div class="font-serif italic text-sm normal-case tracking-normal text-ink">
+              «Порядок формирует атмосферу эпохи»
+            </div>
+          </div>
+
+          <!-- Asymmetric Cover Grid -->
+          <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-10 items-start">
+            <!-- Left Editorial Typography Column (7 cols) -->
+            <div class="lg:col-span-7 flex flex-col justify-between">
+              <div>
+                <p class="font-serif italic text-xl sm:text-2xl lg:text-3xl text-burgundy mb-2">
+                  Official Community Regulations &amp; Archive
+                </p>
+                <h1 class="font-display font-bold text-[4.2rem] sm:text-[6.2rem] xl:text-[8.2rem] leading-[0.88] tracking-[-0.02em] uppercase text-ink">
+                  LOUNY<br />
+                  <span class="text-ink">RULEBOOK</span>
+                </h1>
+              </div>
+
+              <div class="mt-8 lg:mt-12 pt-6 border-t border-ink grid grid-cols-1 sm:grid-cols-12 gap-6">
+                <div class="sm:col-span-4 text-[11px] uppercase tracking-[0.14em] text-ink/70 space-y-1">
+                  <div class="text-ink font-semibold">СЕТТИНГ:</div>
+                  <div>АЛЬТЕРНАТИВНАЯ ИСТОРИЯ</div>
+                  <div>США // 1956 ГОД</div>
+                  <div class="pt-2 text-burgundy font-semibold">ТРИ РЕГЛАМЕНТА</div>
+                </div>
+                <div class="sm:col-span-8">
+                  <p class="font-sans text-base sm:text-[17px] leading-[1.65] text-ink/90">
+                    Свод регламентов, норм активности и стандартов игры ролевого проекта <strong>LOUNY</strong>. Альтернативная история, 1956 год: эпоха холодной войны, строгих правил и безупречного стиля.
+                  </p>
+                  <div class="mt-6 flex flex-wrap gap-3">
+                    <button onclick="navigateTo('doc1')" class="px-5 py-3 bg-ink text-paper hover:bg-burgundy transition-colors font-display text-sm tracking-[0.14em] uppercase">
+                      ОТКРЫТЬ РЕГЛАМЕНТ →
+                    </button>
+                    <button onclick="openSearch()" class="px-5 py-3 border border-ink bg-transparent hover:bg-ink hover:text-paper transition-colors font-display text-sm tracking-[0.14em] uppercase">
+                      ПОИСК ПО БАЗЕ
+                    </button>
+                  </div>
+                </div>
+              </div>
+            </div>
+
+            <!-- Right Archival Photography Column (5 cols) -->
+            <div class="lg:col-span-5">
+              <div class="border border-ink p-2.5 bg-paper photo-frame">
+                <div class="relative overflow-hidden bg-ink aspect-[4/5] sm:aspect-[16/11] lg:aspect-[4/5]">
+                  <img
+                    src="https://images.unsplash.com/photo-1496442226666-8d4d0e62e6e9?auto=format&fit=crop&w=1200&q=80"
+                    alt="Нью-Йорк, архитектура 1950-х годов"
+                    class="w-full h-full object-cover archival-photo"
+                    onerror="this.src='https://placehold.co/800x1000/171717/F0EEE9?text=LOUNY+1956+ARCHIVE'"
+                  />
+                  <div class="absolute top-3 left-3 bg-ink/90 text-paper px-2.5 py-1 text-[10px] font-sans tracking-[0.18em] uppercase border border-paper/20">
+                    ARCHIVE PHOTO // 1956
+                  </div>
+                </div>
+                <div class="pt-2.5 flex items-center justify-between text-[10px] uppercase tracking-[0.15em] text-ink/75">
+                  <span>FIG. 01 — MANHATTAN DISPATCH</span>
+                  <span class="font-serif italic text-xs normal-case text-ink">Cold War Chronicle</span>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Editorial Section Divider Strip -->
+      <div class="bg-ink text-paper border-b border-ink">
+        <div class="max-w-[1440px] mx-auto px-4 lg:px-8 py-4 flex flex-wrap items-center justify-between gap-2">
+          <div class="flex items-center gap-3">
+            <span class="text-burgundy font-display text-lg">■</span>
+            <span class="font-display text-base sm:text-lg tracking-[0.14em] uppercase">СОДЕРЖАНИЕ ИЗДАНИЯ // THREE CORE DOCUMENTS</span>
+          </div>
+          <span class="text-[11px] tracking-[0.16em] uppercase text-ash">ВЫБЕРИТЕ ДОКУМЕНТ ДЛЯ ИЗУЧЕНИЯ</span>
+        </div>
+      </div>
+
+      <!-- Asymmetric Index Grid of 3 Interactive Document Blocks -->
+      <div class="max-w-[1440px] mx-auto px-4 lg:px-8 py-10 lg:py-16">
+        <div class="grid grid-cols-1 lg:grid-cols-12 border-t border-l border-ink">
+
+          <!-- BLOCK 01: ACTIVITY & REST (Spans 7 cols on desktop) -->
+          <article onclick="navigateTo('doc1')" role="button" tabindex="0" onkeydown="if(event.key==='Enter')navigateTo('doc1')"
+            class="lg:col-span-7 border-r border-b border-ink p-6 sm:p-8 lg:p-10 bg-paper hover:bg-paperDark transition-colors cursor-pointer group flex flex-col justify-between">
+            <div>
+              <div class="flex items-start justify-between gap-4 pb-6 border-b border-ink/20">
+                <span class="font-display font-bold text-6xl sm:text-7xl lg:text-8xl leading-none text-burgundy">01</span>
+                <div class="text-right">
+                  <span class="inline-block px-2 py-0.5 border border-ink text-[10px] uppercase tracking-[0.16em] mb-1">DOCUMENT I // 7 РАЗДЕЛОВ</span>
+                  <div class="font-serif italic text-lg text-ink/80">Система активности и отпуска</div>
+                </div>
+              </div>
+
+              <h2 class="mt-6 font-display font-bold text-3xl sm:text-4xl lg:text-5xl uppercase tracking-tight text-ink group-hover:text-burgundy transition-colors">
+                ACTIVITY &amp; REST
+              </h2>
+
+              <p class="mt-4 font-sans text-sm sm:text-base leading-relaxed text-ink/85 max-w-2xl">
+                Цикл 14 дней, комбинации постов и сообщений во флуде, условия для новичков, контроль посещаемости, расписание чисток и порядок оформления реста.
+              </p>
+            </div>
+
+            <div class="mt-8 pt-4 border-t border-ink/20 flex items-center justify-between">
+              <div class="flex flex-wrap gap-2 text-[11px] uppercase tracking-[0.12em] text-ink/70">
+                <span>• ЦИКЛ 14 ДНЕЙ</span>
+                <span>• ЧИСТКА 19:00–00:00</span>
+                <span>• РЕСТ ДО 21 ДНЯ</span>
+              </div>
+              <span class="font-display text-sm tracking-[0.14em] uppercase text-ink group-hover:translate-x-1 transition-transform">
+                ЧИТАТЬ →
+              </span>
+            </div>
+          </article>
+
+          <!-- BLOCK 02: COMMUNITY RULES (Spans 5 cols on desktop, contrasting dark card) -->
+          <article onclick="navigateTo('doc2')" role="button" tabindex="0" onkeydown="if(event.key==='Enter')navigateTo('doc2')"
+            class="lg:col-span-5 border-r border-b border-ink p-6 sm:p-8 lg:p-10 bg-ink text-paper hover:bg-[#202020] transition-colors cursor-pointer group flex flex-col justify-between">
+            <div>
+              <div class="flex items-start justify-between gap-4 pb-6 border-b border-paper/20">
+                <span class="font-display font-bold text-6xl sm:text-7xl lg:text-8xl leading-none text-burgundy">02</span>
+                <div class="text-right">
+                  <span class="inline-block px-2 py-0.5 border border-paper/40 text-[10px] uppercase tracking-[0.16em] text-ash mb-1">DOCUMENT II // 10 ПРАВИЛ</span>
+                  <div class="font-serif italic text-lg text-paper/90">Основные правила флуда и поведения</div>
+                </div>
+              </div>
+
+              <h2 class="mt-6 font-display font-bold text-3xl sm:text-4xl lg:text-5xl uppercase tracking-tight text-paper group-hover:text-ash transition-colors">
+                COMMUNITY RULES
+              </h2>
+
+              <p class="mt-4 font-sans text-sm sm:text-base leading-relaxed text-paper/80">
+                Десять обязательных регламентов общения во флуде: запрет спама, рекламы, шок-контента, токсичности, дискриминации, слива данных и система варнов.
+              </p>
+            </div>
+
+            <div class="mt-8 pt-4 border-t border-paper/20 flex items-center justify-between">
+              <span class="text-[11px] uppercase tracking-[0.14em] text-ash">3 ВАРНА = АВТОМАТИЧЕСКИЙ БАН</span>
+              <span class="font-display text-sm tracking-[0.14em] uppercase text-paper group-hover:translate-x-1 transition-transform">
+                ЧИТАТЬ →
+              </span>
+            </div>
+          </article>
+
+          <!-- BLOCK 03: GAMEPLAY & POSTING (Full width asymmetric spread with vintage typewriter visual) -->
+          <article onclick="navigateTo('doc3')" role="button" tabindex="0" onkeydown="if(event.key==='Enter')navigateTo('doc3')"
+            class="lg:col-span-12 border-r border-b border-ink bg-paper hover:bg-paperDark transition-colors cursor-pointer group grid grid-cols-1 lg:grid-cols-12">
+            
+            <div class="lg:col-span-8 p-6 sm:p-8 lg:p-10 flex flex-col justify-between">
+              <div>
+                <div class="flex items-start justify-between gap-4 pb-6 border-b border-ink/20">
+                  <span class="font-display font-bold text-6xl sm:text-7xl lg:text-8xl leading-none text-burgundy">03</span>
+                  <div class="text-right">
+                    <span class="inline-block px-2 py-0.5 border border-ink text-[10px] uppercase tracking-[0.16em] mb-1">DOCUMENT III // 4 РАЗДЕЛА</span>
+                    <div class="font-serif italic text-lg text-ink/80">Гайд по игре и оформлению постов</div>
+                  </div>
+                </div>
+
+                <h2 class="mt-6 font-display font-bold text-3xl sm:text-4xl lg:text-5xl uppercase tracking-tight text-ink group-hover:text-burgundy transition-colors">
+                  GAMEPLAY &amp; POSTING
+                </h2>
+
+                <p class="mt-4 font-sans text-sm sm:text-base leading-relaxed text-ink/85 max-w-3xl">
+                  Бронирование роли через @louny_ju_bot на 96 часов, этика взаимодействия с соролами, требования к постам от 3-го лица от 120 слов, обязательные хэштеги и достоверность сеттинга 1956 года.
+                </p>
+              </div>
+
+              <div class="mt-8 pt-4 border-t border-ink/20 flex items-center justify-between">
+                <div class="flex flex-wrap gap-3 text-[11px] uppercase tracking-[0.12em] text-ink/70">
+                  <span>• БРОНЬ 96 ЧАСОВ</span>
+                  <span>• 3-Е ЛИЦО / ОТ 120 СЛОВ</span>
+                  <span>• ИСТОРИЧЕСКАЯ ДОСТОВЕРНОСТЬ 1956</span>
+                </div>
+                <span class="font-display text-sm tracking-[0.14em] uppercase text-ink group-hover:translate-x-1 transition-transform">
+                  ЧИТАТЬ →
+                </span>
+              </div>
+            </div>
+
+            <div class="lg:col-span-4 border-t lg:border-t-0 lg:border-l border-ink p-4 sm:p-6 flex flex-col justify-between bg-paperDark/50">
+              <div class="overflow-hidden border border-ink aspect-[16/10] lg:aspect-[4/3] bg-ink">
+                <img
+                  src="https://images.unsplash.com/photo-1516979187457-637abb4f9353?auto=format&fit=crop&w=900&q=80"
+                  alt="Печатная машинка и архивные документы 1956"
+                  class="w-full h-full object-cover archival-photo"
+                  onerror="this.src='https://placehold.co/800x600/171717/F0EEE9?text=TYPEWRITER+1956'"
+                />
+              </div>
+              <div class="pt-3 flex items-center justify-between text-[10px] uppercase tracking-[0.14em] text-ink/70">
+                <span>FIG. 02 — EDITORIAL DESK</span>
+                <span class="font-serif italic text-xs normal-case text-ink">Post Standards</span>
+              </div>
+            </div>
+
+          </article>
+        </div>
+      </div>
+
+      <!-- Dark Editorial Colophon Footer -->
+      <footer class="bg-ink text-paper border-t border-ink">
+        <div class="max-w-[1440px] mx-auto px-4 lg:px-8 py-10 lg:py-14 grid grid-cols-1 md:grid-cols-12 gap-8">
+          <div class="md:col-span-5">
+            <div class="font-display font-bold text-3xl tracking-tight">LOUNY</div>
+            <p class="font-serif italic text-lg text-ash mt-1">Alternative History Roleplay Community — 1956</p>
+            <p class="text-xs text-ash/80 mt-4 max-w-sm leading-relaxed">
+              Официальный свод правил сообщества. Все положения, сроки и нормативы обязательны для соблюдения всеми участниками ролевой и флуд-чата.
+            </p>
+          </div>
+          <div class="md:col-span-4">
+            <div class="text-[11px] uppercase tracking-[0.16em] text-ash mb-3">РАЗДЕЛЫ ИЗДАНИЯ</div>
+            <ul class="space-y-2 font-display text-sm tracking-[0.1em] uppercase">
+              <li><button onclick="navigateTo('doc1')" class="hover:text-burgundy transition-colors">01. ACTIVITY &amp; REST</button></li>
+              <li><button onclick="navigateTo('doc2')" class="hover:text-burgundy transition-colors">02. COMMUNITY RULES</button></li>
+              <li><button onclick="navigateTo('doc3')" class="hover:text-burgundy transition-colors">03. GAMEPLAY &amp; POSTING</button></li>
+            </ul>
+          </div>
+          <div class="md:col-span-3 flex flex-col justify-between text-[11px] uppercase tracking-[0.14em] text-ash">
+            <div>
+              <div class="text-paper font-semibold mb-1">СЛУЖЕБНЫЙ БОТ:</div>
+              <div>@louny_ju_bot</div>
+            </div>
+            <div class="pt-6 md:pt-0">
+              <span>ARCHIVE EDITION // 1956</span>
+            </div>
+          </div>
+        </div>
+      </footer>
+    </section>
+
+
+    <!-- ===================================================================
+         SCREEN 2: DOCUMENT 01 — ACTIVITY & REST
+    ==================================================================== -->
+    <section id="view-doc1" class="page-view">
+      <!-- Document Editorial Header -->
+      <div class="bg-ink text-paper border-b border-ink">
+        <div class="max-w-[1440px] mx-auto px-4 lg:px-8 py-8 lg:py-12">
+          <div class="flex flex-wrap items-center justify-between gap-2 text-[11px] uppercase tracking-[0.16em] text-ash pb-4 border-b border-paper/20">
+            <span>DOCUMENT 01 OF 03 // REGULATION ARCHIVE</span>
+            <span>CYCLE: 14 DAYS // MSK TIMEZONE</span>
+          </div>
+          <div class="mt-6 grid grid-cols-1 lg:grid-cols-12 gap-6 items-end">
+            <div class="lg:col-span-9">
+              <div class="font-serif italic text-xl sm:text-2xl text-burgundy mb-1">Система активности и отпуска</div>
+              <h1 class="font-display font-bold text-3xl sm:text-5xl lg:text-6xl uppercase tracking-tight leading-[1.02]">
+                LOUNY | СИСТЕМА АКТИВНОСТИ И ОТПУСКА
+              </h1>
+            </div>
+            <div class="lg:col-span-3 lg:text-right">
+              <span class="font-display font-bold text-6xl lg:text-7xl text-paper/15 select-none">DOC.01</span>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Document Body with Sticky Sidebar -->
+      <div class="max-w-[1440px] mx-auto px-4 lg:px-8 py-8 lg:py-12">
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-12 items-start">
+          
+          <!-- Desktop Left Sticky Sidebar -->
+          <aside class="hidden lg:block lg:col-span-3 sticky top-24 border border-ink bg-paper">
+            <div class="p-4 bg-ink text-paper font-display text-xs tracking-[0.16em] uppercase flex items-center justify-between">
+              <span>СОДЕРЖАНИЕ ДОКУМЕНТА</span>
+              <span class="text-burgundy">01</span>
+            </div>
+            <nav id="toc-doc1" class="divide-y divide-ink/15 text-xs font-sans">
+              <a href="#doc1-sec1" data-toc-link="doc1-sec1" class="toc-link block px-4 py-3 hover:bg-paperDark transition-colors">Ⅰ. Общие положения</a>
+              <a href="#doc1-sec2" data-toc-link="doc1-sec2" class="toc-link block px-4 py-3 hover:bg-paperDark transition-colors">Ⅱ. Норма активности (раз в 14 дней)</a>
+              <a href="#doc1-sec3" data-toc-link="doc1-sec3" class="toc-link block px-4 py-3 hover:bg-paperDark transition-colors">Ⅲ. Требования к постам</a>
+              <a href="#doc1-sec4" data-toc-link="doc1-sec4" class="toc-link block px-4 py-3 hover:bg-paperDark transition-colors">Ⅳ. Новички</a>
+              <a href="#doc1-sec5" data-toc-link="doc1-sec5" class="toc-link block px-4 py-3 hover:bg-paperDark transition-colors">Ⅴ. Контроль посещаемости</a>
+              <a href="#doc1-sec6" data-toc-link="doc1-sec6" class="toc-link block px-4 py-3 hover:bg-paperDark transition-colors">Ⅵ. Чистка</a>
+              <a href="#doc1-sec7" data-toc-link="doc1-sec7" class="toc-link block px-4 py-3 hover:bg-paperDark transition-colors">Ⅶ. Рест (отпуск)</a>
+            </nav>
+            <div class="p-3 border-t border-ink bg-paperDark/50 flex flex-col gap-2">
+              <button onclick="copyCurrentSectionLink()" class="w-full py-2 px-3 border border-ink bg-paper hover:bg-ink hover:text-paper transition-colors text-[11px] font-display tracking-[0.12em] uppercase text-center">
+                КОПИРОВАТЬ ССЫЛКУ РАЗДЕЛА
+              </button>
+              <button onclick="scrollToTop()" class="w-full py-2 px-3 bg-ink text-paper hover:bg-burgundy transition-colors text-[11px] font-display tracking-[0.12em] uppercase text-center">
+                НАВЕРХ ↑
+              </button>
+            </div>
+          </aside>
+
+          <!-- Main Document Content Column -->
+          <div class="lg:col-span-9 space-y-10">
+
+            <!-- SECTION I -->
+            <section id="doc1-sec1" data-section-title="Ⅰ. ОБЩИЕ ПОЛОЖЕНИЯ" class="doc-section scroll-target border border-ink bg-paper p-6 sm:p-8">
+              <div class="flex flex-wrap items-center justify-between gap-2 pb-4 mb-5 border-b border-ink">
+                <h2 class="font-display font-bold text-2xl sm:text-3xl uppercase tracking-tight flex items-center gap-3">
+                  <span class="text-burgundy">Ⅰ.</span> ОБЩИЕ ПОЛОЖЕНИЯ
+                </h2>
+                <button onclick="copySectionHash('doc1-sec1')" title="Скопировать ссылку на раздел" class="px-2.5 py-1 border border-ink/40 hover:border-ink hover:bg-ink hover:text-paper text-[10px] font-sans uppercase tracking-[0.14em] transition-colors">
+                  # ССЫЛКА
+                </button>
+              </div>
+              <ul class="space-y-3.5 text-[15px] sm:text-base leading-[1.68]">
+                <li class="flex items-start gap-3">
+                  <span class="text-burgundy font-bold mt-0.5">•</span>
+                  <span>Участие в проекте неразрывно: исключение из ролевой влечёт за собой кик из флуд-чата.</span>
+                </li>
+                <li class="flex items-start gap-3">
+                  <span class="text-burgundy font-bold mt-0.5">•</span>
+                  <span>Подписка на информационный канал обязательна — там публикуются вся информация и важные новости.</span>
+                </li>
+              </ul>
+            </section>
+
+            <!-- SECTION II -->
+            <section id="doc1-sec2" data-section-title="Ⅱ. НОРМА АКТИВНОСТИ (РАЗ В 14 ДНЕЙ)" class="doc-section scroll-target border border-ink bg-paper p-6 sm:p-8">
+              <div class="flex flex-wrap items-center justify-between gap-2 pb-4 mb-5 border-b border-ink">
+                <h2 class="font-display font-bold text-2xl sm:text-3xl uppercase tracking-tight flex items-center gap-3">
+                  <span class="text-burgundy">Ⅱ.</span> НОРМА АКТИВНОСТИ (РАЗ В 14 ДНЕЙ)
+                </h2>
+                <button onclick="copySectionHash('doc1-sec2')" title="Скопировать ссылку на раздел" class="px-2.5 py-1 border border-ink/40 hover:border-ink hover:bg-ink hover:text-paper text-[10px] font-sans uppercase tracking-[0.14em] transition-colors">
+                  # ССЫЛКА
+                </button>
+              </div>
+
+              <p class="text-[15px] sm:text-base mb-5 font-medium">
+                Для сохранения персонажа нужно выполнить одну из комбинаций:
+              </p>
+
+              <!-- Editorial Matrix Table for Activity Combinations -->
+              <div class="border border-ink divide-y divide-ink mb-6">
+                <div class="grid grid-cols-12 bg-ink text-paper text-[11px] uppercase tracking-[0.15em] font-display">
+                  <div class="col-span-2 sm:col-span-2 p-3 border-r border-paper/20 text-center">ВАРИАНТ</div>
+                  <div class="col-span-10 sm:col-span-10 p-3">КОМБИНАЦИЯ ПОСТОВ И СООБЩЕНИЙ ВО ФЛУДЕ</div>
+                </div>
+                <div class="grid grid-cols-12 items-center bg-paper hover:bg-paperDark transition-colors">
+                  <div class="col-span-2 p-3.5 border-r border-ink text-center font-display text-sm text-burgundy font-bold">01</div>
+                  <div class="col-span-10 p-3.5 text-[15px] sm:text-base font-medium">☑️ 4 поста + 0 сообщений во флуде</div>
+                </div>
+                <div class="grid grid-cols-12 items-center bg-paper hover:bg-paperDark transition-colors">
+                  <div class="col-span-2 p-3.5 border-r border-ink text-center font-display text-sm text-burgundy font-bold">02</div>
+                  <div class="col-span-10 p-3.5 text-[15px] sm:text-base font-medium">☑️ 3 поста + 35 сообщений во флуде</div>
+                </div>
+                <div class="grid grid-cols-12 items-center bg-paper hover:bg-paperDark transition-colors">
+                  <div class="col-span-2 p-3.5 border-r border-ink text-center font-display text-sm text-burgundy font-bold">03</div>
+                  <div class="col-span-10 p-3.5 text-[15px] sm:text-base font-medium">☑️ 2 поста + 70 сообщений во флуде</div>
+                </div>
+                <div class="grid grid-cols-12 items-center bg-paper hover:bg-paperDark transition-colors">
+                  <div class="col-span-2 p-3.5 border-r border-ink text-center font-display text-sm text-burgundy font-bold">04</div>
+                  <div class="col-span-10 p-3.5 text-[15px] sm:text-base font-medium">☑️ 1 пост + 160 сообщений во флуде</div>
+                </div>
+                <div class="grid grid-cols-12 items-center bg-paperDark/70 hover:bg-paperDark transition-colors">
+                  <div class="col-span-2 p-3.5 border-r border-ink text-center font-display text-sm text-ink font-bold">05</div>
+                  <div class="col-span-10 p-3.5 text-[15px] sm:text-base font-medium">☑️ Без соролевика: 140 сообщений во флуде</div>
+                </div>
+              </div>
+
+              <!-- Sanctions Callout -->
+              <div class="border-l-4 border-burgundy bg-paperDark p-4 sm:p-5">
+                <div class="font-display text-sm tracking-[0.14em] uppercase text-burgundy font-bold mb-2.5">
+                  Санкции и исключения:
+                </div>
+                <ul class="space-y-2 text-[15px] leading-relaxed">
+                  <li class="flex items-start gap-2.5">
+                    <span class="text-burgundy font-bold">•</span>
+                    <span>1 пост без добора 160 сообщений — варн на 2 недели.</span>
+                  </li>
+                  <li class="flex items-start gap-2.5">
+                    <span class="text-burgundy font-bold">•</span>
+                    <span>0 постов за цикл (при наличии соролевика) — исключение.</span>
+                  </li>
+                </ul>
+              </div>
+            </section>
+
+            <!-- SECTION III & SECTION IV Asymmetric Pair -->
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-8">
+              <!-- SECTION III -->
+              <section id="doc1-sec3" data-section-title="Ⅲ. ТРЕбования К ПОСТАМ" class="doc-section scroll-target border border-ink bg-paper p-6 sm:p-8 flex flex-col justify-between">
+                <div>
+                  <div class="flex items-center justify-between gap-2 pb-4 mb-5 border-b border-ink">
+                    <h2 class="font-display font-bold text-2xl uppercase tracking-tight flex items-center gap-2.5">
+                      <span class="text-burgundy">Ⅲ.</span> ТРЕБОВАНИЯ К ПОСТАМ
+                    </h2>
+                    <button onclick="copySectionHash('doc1-sec3')" title="Скопировать ссылку на раздел" class="px-2 py-1 border border-ink/40 hover:border-ink hover:bg-ink hover:text-paper text-[10px] uppercase tracking-[0.12em]">
+                      #
+                    </button>
+                  </div>
+                  <ul class="space-y-3.5 text-[15px] leading-[1.68]">
+                    <li class="flex items-start gap-3">
+                      <span class="text-burgundy font-bold">•</span>
+                      <span>Минимальный объём — <strong>120 слов</strong> (без учёта оформления, хэштегов и технических символов).</span>
+                    </li>
+                    <li class="flex items-start gap-3">
+                      <span class="text-burgundy font-bold">•</span>
+                      <span>Пост короче 120 слов не засчитывается. На исправление даётся <strong>24 часа</strong> после замечания администрации, иначе выдаётся варн.</span>
+                    </li>
+                  </ul>
+                </div>
+                <div class="mt-6 pt-3 border-t border-ink/20 flex justify-between text-[11px] uppercase tracking-[0.14em] text-ink/70">
+                  <span>МИНИМУМ: 120 СЛОВ</span>
+                  <span>СРОК ПРАВКИ: 24 ЧАСА</span>
+                </div>
+              </section>
+
+              <!-- SECTION IV -->
+              <section id="doc1-sec4" data-section-title="Ⅳ. НОВИЧКИ" class="doc-section scroll-target border border-ink bg-paper p-6 sm:p-8 flex flex-col justify-between">
+                <div>
+                  <div class="flex items-center justify-between gap-2 pb-4 mb-5 border-b border-ink">
+                    <h2 class="font-display font-bold text-2xl uppercase tracking-tight flex items-center gap-2.5">
+                      <span class="text-burgundy">Ⅳ.</span> НОВИЧКИ
+                    </h2>
+                    <button onclick="copySectionHash('doc1-sec4')" title="Скопировать ссылку на раздел" class="px-2 py-1 border border-ink/40 hover:border-ink hover:bg-ink hover:text-paper text-[10px] uppercase tracking-[0.12em]">
+                      #
+                    </button>
+                  </div>
+                  <p class="text-[15px] leading-[1.65] mb-4">
+                    Статус действует до первой плановой чистки (первые 7 дней после вступления от чистки освобождаются).
+                  </p>
+                  <div class="border border-ink p-4 bg-paperDark/60 mb-4">
+                    <div class="font-display text-xs tracking-[0.14em] uppercase text-burgundy font-bold mb-2">Норма для новичков:</div>
+                    <div class="space-y-1.5 text-[15px] font-medium">
+                      <div>☑️ 1 пост + 30 сообщений во флуде</div>
+                      <div>☑️ 2 поста + 15 сообщений во флуде</div>
+                    </div>
+                  </div>
+                  <p class="text-[15px] leading-[1.65]">
+                    Правило посещаемости действует с первого дня. При 0 постов решение о сохранении роли принимает администрация.
+                  </p>
+                </div>
+                <div class="mt-6 pt-3 border-t border-ink/20 text-[11px] uppercase tracking-[0.14em] text-ink/70">
+                  ИММУНИТЕТ ОТ ЧИСТКИ: ПЕРВЫЕ 7 ДНЕЙ
+                </div>
+              </section>
+            </div>
+
+            <!-- SECTION V & SECTION VI Asymmetric Pair -->
+            <div class="grid grid-cols-1 md:grid-cols-12 gap-8">
+              <!-- SECTION V (6 cols) -->
+              <section id="doc1-sec5" data-section-title="Ⅴ. КОНТРОЛЬ ПОСЕЩАЕМОСТИ" class="doc-section scroll-target md:col-span-6 border border-ink bg-paper p-6 sm:p-8">
+                <div class="flex items-center justify-between gap-2 pb-4 mb-5 border-b border-ink">
+                  <h2 class="font-display font-bold text-2xl uppercase tracking-tight flex items-center gap-2.5">
+                    <span class="text-burgundy">Ⅴ.</span> КОНТРОЛЬ ПОСЕЩАЕМОСТИ
+                  </h2>
+                  <button onclick="copySectionHash('doc1-sec5')" title="Скопировать ссылку на раздел" class="px-2 py-1 border border-ink/40 hover:border-ink hover:bg-ink hover:text-paper text-[10px] uppercase tracking-[0.12em]">
+                    #
+                  </button>
+                </div>
+                <p class="text-[15px] sm:text-base font-medium mb-4">
+                  Максимальное отсутствие во флуде без предупреждения — <strong>4 дня</strong>.
+                </p>
+                <div class="border border-ink divide-y divide-ink text-[15px]">
+                  <div class="p-3.5 flex items-center justify-between">
+                    <span class="font-display uppercase tracking-wider text-sm">5-Й ДЕНЬ ОТСУТСТВИЯ</span>
+                    <span class="font-semibold text-burgundy">варн на 2 недели</span>
+                  </div>
+                  <div class="p-3.5 flex items-center justify-between bg-paperDark/60">
+                    <span class="font-display uppercase tracking-wider text-sm">7-Й ДЕНЬ ОТСУТСТВИЯ</span>
+                    <span class="font-bold text-ink">исключение</span>
+                  </div>
+                </div>
+              </section>
+
+              <!-- SECTION VI: PURGE HIGHLIGHT BOX (6 cols, Dark Contrasting Block) -->
+              <section id="doc1-sec6" data-section-title="Ⅵ. ЧИСТКА" class="doc-section scroll-target md:col-span-6 border border-ink bg-ink text-paper p-6 sm:p-8 flex flex-col justify-between">
+                <div>
+                  <div class="flex items-center justify-between gap-2 pb-4 mb-5 border-b border-paper/25">
+                    <h2 class="font-display font-bold text-2xl uppercase tracking-tight flex items-center gap-2.5">
+                      <span class="text-burgundy">Ⅵ.</span> ЧИСТКА
+                    </h2>
+                    <button onclick="copySectionHash('doc1-sec6')" title="Скопировать ссылку на раздел" class="px-2 py-1 border border-paper/40 hover:bg-paper hover:text-ink text-[10px] uppercase tracking-[0.12em]">
+                      #
+                    </button>
+                  </div>
+                  <ul class="space-y-4 text-[15px] sm:text-base leading-[1.68]">
+                    <li class="flex items-start gap-3">
+                      <span class="text-burgundy font-bold">•</span>
+                      <span>Проходит каждые <strong>14 дней с 19:00 до 00:00 по МСК</strong> (анонс публикуется за 4 дня).</span>
+                    </li>
+                    <li class="flex items-start gap-3">
+                      <span class="text-burgundy font-bold">•</span>
+                      <span>К моменту окончания чистки норма должна быть закрыта.</span>
+                    </li>
+                  </ul>
+                </div>
+                <div class="mt-6 pt-3 border-t border-paper/20 flex items-center justify-between text-[11px] uppercase tracking-[0.16em] text-ash">
+                  <span>19:00 — 00:00 МСК</span>
+                  <span>АНОНС ЗА 4 ДНЯ</span>
+                </div>
+              </section>
+            </div>
+
+            <!-- SECTION VII: REST (VACATION) -->
+            <section id="doc1-sec7" data-section-title="Ⅶ. РЕСТ (ОТПУСК)" class="doc-section scroll-target border border-ink bg-paper p-6 sm:p-8">
+              <div class="flex flex-wrap items-center justify-between gap-2 pb-4 mb-5 border-b border-ink">
+                <h2 class="font-display font-bold text-2xl sm:text-3xl uppercase tracking-tight flex items-center gap-3">
+                  <span class="text-burgundy">Ⅶ.</span> РЕСТ (ОТПУСК)
+                </h2>
+                <button onclick="copySectionHash('doc1-sec7')" title="Скопировать ссылку на раздел" class="px-2.5 py-1 border border-ink/40 hover:border-ink hover:bg-ink hover:text-paper text-[10px] uppercase tracking-[0.14em]">
+                  # ССЫЛКА
+                </button>
+              </div>
+
+              <div class="grid grid-cols-1 lg:grid-cols-12 gap-8">
+                <div class="lg:col-span-7 space-y-4 text-[15px] sm:text-base leading-[1.68]">
+                  <p>
+                    Позволяет сохранить роль на срок <strong>до 21 дня</strong>. Оформляется не позднее чем <strong>за 4 дня до чистки</strong>.
+                  </p>
+                  <ul class="space-y-3">
+                    <li class="flex items-start gap-3">
+                      <span class="text-burgundy font-bold">•</span>
+                      <span>Повторный рест доступен только после одного полного отработанного цикла (14 дней).</span>
+                    </li>
+                    <li class="flex items-start gap-3">
+                      <span class="text-burgundy font-bold">•</span>
+                      <span>В экстренных случаях (болезнь, поломка техники) свяжитесь с администрацией в ЛС — вопрос решается индивидуально.</span>
+                    </li>
+                  </ul>
+                </div>
+
+                <!-- Rest Application Form Card -->
+                <div class="lg:col-span-5 border border-ink bg-paperDark p-5 flex flex-col justify-between">
+                  <div>
+                    <div class="flex items-center justify-between gap-2 pb-3 mb-3 border-b border-ink/20">
+                      <span class="font-display text-sm tracking-[0.12em] uppercase font-bold text-ink">
+                        Анкета для реста (отправляется в ЛС администрации):
+                      </span>
+                    </div>
+                    <ol id="restTemplateText" class="space-y-2 text-[15px] font-sans text-ink">
+                      <li>1. Ник / персонаж</li>
+                      <li>2. Срок (с какого по какое число)</li>
+                      <li>3. Вид реста (полный / от ролевой / от флуда)</li>
+                      <li>4. Причина (кратко)</li>
+                    </ol>
+                  </div>
+                  <button onclick="copyRestTemplate()" class="mt-5 w-full py-2.5 px-4 bg-ink text-paper hover:bg-burgundy transition-colors font-display text-xs tracking-[0.14em] uppercase">
+                    СКОПИРОВАТЬ ШАБЛОН АНКЕТЫ
+                  </button>
+                </div>
+              </div>
+            </section>
+
+            <!-- Bottom Document Switcher Footer -->
+            <div class="border border-ink grid grid-cols-1 sm:grid-cols-2">
+              <button onclick="navigateTo('home')" class="p-6 text-left border-b sm:border-b-0 sm:border-r border-ink bg-paper hover:bg-paperDark transition-colors group">
+                <div class="text-[10px] uppercase tracking-[0.16em] text-ink/60 mb-1">← ВЕРНУТЬСЯ НАЗАД</div>
+                <div class="font-display text-xl uppercase tracking-wide group-hover:text-burgundy transition-colors">00. RULEBOOK COVER</div>
+              </button>
+              <button onclick="navigateTo('doc2')" class="p-6 text-left sm:text-right bg-ink text-paper hover:bg-burgundy transition-colors group">
+                <div class="text-[10px] uppercase tracking-[0.16em] text-ash group-hover:text-paper/80 mb-1">СЛЕДУЮЩИЙ ДОКУМЕНТ →</div>
+                <div class="font-display text-xl uppercase tracking-wide">02. COMMUNITY RULES</div>
+              </button>
+            </div>
+
+          </div>
+        </div>
+      </div>
+    </section>
+
+
+    <!-- ===================================================================
+         SCREEN 3: DOCUMENT 02 — COMMUNITY RULES
+    ==================================================================== -->
+    <section id="view-doc2" class="page-view">
+      <!-- Document Editorial Header -->
+      <div class="bg-ink text-paper border-b border-ink">
+        <div class="max-w-[1440px] mx-auto px-4 lg:px-8 py-8 lg:py-12">
+          <div class="flex flex-wrap items-center justify-between gap-2 text-[11px] uppercase tracking-[0.16em] text-ash pb-4 border-b border-paper/20">
+            <span>DOCUMENT 02 OF 03 // CONDUCT &amp; MODERATION</span>
+            <span>10 MANDATORY CLAUSES</span>
+          </div>
+          <div class="mt-6 grid grid-cols-1 lg:grid-cols-12 gap-6 items-end">
+            <div class="lg:col-span-9">
+              <div class="font-serif italic text-xl sm:text-2xl text-burgundy mb-1">Основные правила флуда и поведения</div>
+              <h1 class="font-display font-bold text-3xl sm:text-5xl lg:text-6xl uppercase tracking-tight leading-[1.02]">
+                LOUNY | ⚠️ ОСНОВНЫЕ ПРАВИЛА ФЛУДА И ПОВЕДЕНИЯ
+              </h1>
+            </div>
+            <div class="lg:col-span-3 lg:text-right">
+              <span class="font-display font-bold text-6xl lg:text-7xl text-paper/15 select-none">DOC.02</span>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Document Body with Sticky Sidebar -->
+      <div class="max-w-[1440px] mx-auto px-4 lg:px-8 py-8 lg:py-12">
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-12 items-start">
+
+          <!-- Desktop Left Sticky Sidebar -->
+          <aside class="hidden lg:block lg:col-span-3 sticky top-24 border border-ink bg-paper">
+            <div class="p-4 bg-ink text-paper font-display text-xs tracking-[0.16em] uppercase flex items-center justify-between">
+              <span>СПИСОК ПРАВИЛ</span>
+              <span class="text-burgundy">02</span>
+            </div>
+            <nav id="toc-doc2" class="divide-y divide-ink/15 text-xs font-sans max-h-[55vh] overflow-y-auto">
+              <a href="#doc2-r01" data-toc-link="doc2-r01" class="toc-link block px-4 py-2.5 hover:bg-paperDark transition-colors">01. Спам и засорение чата</a>
+              <a href="#doc2-r02" data-toc-link="doc2-r02" class="toc-link block px-4 py-2.5 hover:bg-paperDark transition-colors">02. Реклама и самопиар</a>
+              <a href="#doc2-r03" data-toc-link="doc2-r03" class="toc-link block px-4 py-2.5 hover:bg-paperDark transition-colors">03. 18+ и шок-контент</a>
+              <a href="#doc2-r04" data-toc-link="doc2-r04" class="toc-link block px-4 py-2.5 hover:bg-paperDark transition-colors">04. Оскорбления и токсичность</a>
+              <a href="#doc2-r05" data-toc-link="doc2-r05" class="toc-link block px-4 py-2.5 hover:bg-paperDark transition-colors">05. Дискриминация и ненависть</a>
+              <a href="#doc2-r06" data-toc-link="doc2-r06" class="toc-link block px-4 py-2.5 hover:bg-paperDark transition-colors">06. Запрещённые темы</a>
+              <a href="#doc2-r07" data-toc-link="doc2-r07" class="toc-link block px-4 py-2.5 hover:bg-paperDark transition-colors">07. Конфиденциальность и границы</a>
+              <a href="#doc2-r08" data-toc-link="doc2-r08" class="toc-link block px-4 py-2.5 hover:bg-paperDark transition-colors">08. Формат общения</a>
+              <a href="#doc2-r09" data-toc-link="doc2-r09" class="toc-link block px-4 py-2.5 hover:bg-paperDark transition-colors">09. Администрация и обход наказаний</a>
+              <a href="#doc2-r10" data-toc-link="doc2-r10" class="toc-link block px-4 py-2.5 hover:bg-paperDark transition-colors">10. Система варнов и здравый смысл</a>
+            </nav>
+            <div class="p-3 border-t border-ink bg-paperDark/50 flex flex-col gap-2">
+              <button onclick="copyCurrentSectionLink()" class="w-full py-2 px-3 border border-ink bg-paper hover:bg-ink hover:text-paper transition-colors text-[11px] font-display tracking-[0.12em] uppercase text-center">
+                КОПИРОВАТЬ ССЫЛКУ РАЗДЕЛА
+              </button>
+              <button onclick="scrollToTop()" class="w-full py-2 px-3 bg-ink text-paper hover:bg-burgundy transition-colors text-[11px] font-display tracking-[0.12em] uppercase text-center">
+                НАВЕРХ ↑
+              </button>
+            </div>
+          </aside>
+
+          <!-- Main Rules Column -->
+          <div class="lg:col-span-9 space-y-6">
+
+            <!-- Intro Callout & Expand/Collapse All Controls -->
+            <div class="border border-ink bg-paperDark p-5 sm:p-6 flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+              <p class="font-serif italic text-xl sm:text-2xl text-ink font-semibold">
+                Уважайте других участников. Незнание правил не освобождает от ответственности.
+              </p>
+              <div class="flex items-center gap-2 shrink-0">
+                <button onclick="setAllAccordions(true)" class="px-3.5 py-2 border border-ink bg-paper hover:bg-ink hover:text-paper transition-colors font-display text-xs tracking-[0.12em] uppercase">
+                  РАЗВЕРНУТЬ ВСЕ
+                </button>
+                <button onclick="setAllAccordions(false)" class="px-3.5 py-2 border border-ink bg-paper hover:bg-ink hover:text-paper transition-colors font-display text-xs tracking-[0.12em] uppercase">
+                  СВЕРНУТЬ ВСЕ
+                </button>
+              </div>
+            </div>
+
+            <!-- Rules Accordion Stack (All 10 Rules) -->
+            <div id="rulesAccordionList" class="space-y-4">
+
+              <!-- RULE 01 -->
+              <article id="doc2-r01" data-section-title="01. СПАМ И ЗАСОРЕНИЕ ЧАТА" class="doc-section scroll-target accordion-item open border border-ink bg-paper">
+                <div class="flex items-stretch justify-between">
+                  <button onclick="toggleAccordion('doc2-r01')" class="flex-1 p-5 sm:p-6 text-left flex items-center justify-between gap-4 hover:bg-paperDark/60 transition-colors">
+                    <div class="flex items-center gap-4">
+                      <span class="px-2.5 py-1 bg-burgundy text-paper font-display font-bold text-lg sm:text-xl">01</span>
+                      <h2 class="font-display font-bold text-xl sm:text-2xl uppercase tracking-tight">СПАМ И ЗАСОРЕНИЕ ЧАТА</h2>
+                    </div>
+                    <span class="accordion-icon font-display text-2xl leading-none select-none">+</span>
+                  </button>
+                  <button onclick="copySectionHash('doc2-r01')" title="Скопировать ссылку" class="px-3.5 border-l border-ink/20 hover:bg-ink hover:text-paper text-[10px] uppercase tracking-[0.12em] transition-colors">
+                    #
+                  </button>
+                </div>
+                <div class="accordion-body">
+                  <div class="accordion-inner">
+                    <div class="px-5 sm:px-6 pb-6 pt-2 border-t border-ink/20 space-y-4 text-[15px] sm:text-base leading-[1.68]">
+                      <p class="font-medium">Запрещены:</p>
+                      <ul class="space-y-2">
+                        <li class="flex items-start gap-2.5"><span class="text-burgundy font-bold">•</span><span>повторяющиеся сообщения, символы и бессмысленный набор текста;</span></li>
+                        <li class="flex items-start gap-2.5"><span class="text-burgundy font-bold">•</span><span>чрезмерный CAPS LOCK и массовая отправка медиа/стикеров подряд;</span></li>
+                        <li class="flex items-start gap-2.5"><span class="text-burgundy font-bold">•</span><span>намеренное засорение чата и оффтоп, мешающий общению.</span></li>
+                      </ul>
+                      <div class="border-l-4 border-burgundy bg-paperDark px-4 py-3 text-sm sm:text-[15px]">
+                        <strong class="font-display uppercase tracking-wider text-burgundy">Наказание:</strong> удаление + варн; при массовом или намеренном нарушении — бан.
+                      </div>
+                    </div>
+                  </div>
+                </div>
+              </article>
+
+              <!-- RULE 02 -->
+              <article id="doc2-r02" data-section-title="02. РЕКЛАМА И САМОПИАР" class="doc-section scroll-target accordion-item open border border-ink bg-paper">
+                <div class="flex items-stretch justify-between">
+                  <button onclick="toggleAccordion('doc2-r02')" class="flex-1 p-5 sm:p-6 text-left flex items-center justify-between gap-4 hover:bg-paperDark/60 transition-colors">
+                    <div class="flex items-center gap-4">
+                      <span class="px-2.5 py-1 bg-burgundy text-paper font-display font-bold text-lg sm:text-xl">02</span>
+                      <h2 class="font-display font-bold text-xl sm:text-2xl uppercase tracking-tight">РЕКЛАМА И САМОПИАР</h2>
+                    </div>
+                    <span class="accordion-icon font-display text-2xl leading-none select-none">+</span>
+                  </button>
+                  <button onclick="copySectionHash('doc2-r02')" title="Скопировать ссылку" class="px-3.5 border-l border-ink/20 hover:bg-ink hover:text-paper text-[10px] uppercase tracking-[0.12em] transition-colors">
+                    #
+                  </button>
+                </div>
+                <div class="accordion-body">
+                  <div class="accordion-inner">
+                    <div class="px-5 sm:px-6 pb-6 pt-2 border-t border-ink/20 space-y-4 text-[15px] sm:text-base leading-[1.68]">
+                      <p class="font-medium">Запрещены без согласования с администрацией:</p>
+                      <ul class="space-y-2">
+                        <li class="flex items-start gap-2.5"><span class="text-burgundy font-bold">•</span><span>реклама сторонних проектов, каналов, бесед и аккаунтов;</span></li>
+                        <li class="flex items-start gap-2.5"><span class="text-burgundy font-bold">•</span><span>ссылки, приглашения и рассылка рекламы участникам.</span></li>
+                      </ul>
+                      <div class="border-l-4 border-burgundy bg-paperDark px-4 py-3 text-sm sm:text-[15px]">
+                        <strong class="font-display uppercase tracking-wider text-burgundy">Наказание:</strong> удаление + варн или бан.
+                      </div>
+                    </div>
+                  </div>
+                </div>
+              </article>
+
+              <!-- RULE 03 -->
+              <article id="doc2-r03" data-section-title="03. 18+ И ШОК-КОНТЕНТ" class="doc-section scroll-target accordion-item open border border-ink bg-paper">
+                <div class="flex items-stretch justify-between">
+                  <button onclick="toggleAccordion('doc2-r03')" class="flex-1 p-5 sm:p-6 text-left flex items-center justify-between gap-4 hover:bg-paperDark/60 transition-colors">
+                    <div class="flex items-center gap-4">
+                      <span class="px-2.5 py-1 bg-burgundy text-paper font-display font-bold text-lg sm:text-xl">03</span>
+                      <h2 class="font-display font-bold text-xl sm:text-2xl uppercase tracking-tight">18+ И ШОК-КОНТЕНТ</h2>
+                    </div>
+                    <span class="accordion-icon font-display text-2xl leading-none select-none">+</span>
+                  </button>
+                  <button onclick="copySectionHash('doc2-r03')" title="Скопировать ссылку" class="px-3.5 border-l border-ink/20 hover:bg-ink hover:text-paper text-[10px] uppercase tracking-[0.12em] transition-colors">
+                    #
+                  </button>
+                </div>
+                <div class="accordion-body">
+                  <div class="accordion-inner">
+                    <div class="px-5 sm:px-6 pb-6 pt-2 border-t border-ink/20 space-y-4 text-[15px] sm:text-base leading-[1.68]">
+                      <ul class="space-y-2">
+                        <li class="flex items-start gap-2.5"><span class="text-burgundy font-bold">•</span><span>Запрещены порнография, откровенный сексуальный контент и шок-контент (жестокость, насилие, травмирующие материалы).</span></li>
+                        <li class="flex items-start gap-2.5"><span class="text-burgundy font-bold">•</span><span>Сексуальные и жестокие темы в тексте не должны выходить за рамки допустимого; откровенные детали по контексту должны быть зацензурены.</span></li>
+                      </ul>
+                      <div class="border-l-4 border-burgundy bg-paperDark px-4 py-3 text-sm sm:text-[15px]">
+                        <strong class="font-display uppercase tracking-wider text-burgundy">Наказание:</strong> удаление + варн или бан (за тяжёлые случаи — бан без предупреждения).
+                      </div>
+                    </div>
+                  </div>
+                </div>
+              </article>
+
+              <!-- RULE 04 -->
+              <article id="doc2-r04" data-section-title="04. ОСКОРБЛЕНИЯ И ТОКСИЧНОСТЬ" class="doc-section scroll-target accordion-item open border border-ink bg-paper">
+                <div class="flex items-stretch justify-between">
+                  <button onclick="toggleAccordion('doc2-r04')" class="flex-1 p-5 sm:p-6 text-left flex items-center justify-between gap-4 hover:bg-paperDark/60 transition-colors">
+                    <div class="flex items-center gap-4">
+                      <span class="px-2.5 py-1 bg-burgundy text-paper font-display font-bold text-lg sm:text-xl">04</span>
+                      <h2 class="font-display font-bold text-xl sm:text-2xl uppercase tracking-tight">ОСКОРБЛЕНИЯ И ТОКСИЧНОСТЬ</h2>
+                    </div>
+                    <span class="accordion-icon font-display text-2xl leading-none select-none">+</span>
+                  </button>
+                  <button onclick="copySectionHash('doc2-r04')" title="Скопировать ссылку" class="px-3.5 border-l border-ink/20 hover:bg-ink hover:text-paper text-[10px] uppercase tracking-[0.12em] transition-colors">
+                    #
+                  </button>
+                </div>
+                <div class="accordion-body">
+                  <div class="accordion-inner">
+                    <div class="px-5 sm:px-6 pb-6 pt-2 border-t border-ink/20 space-y-4 text-[15px] sm:text-base leading-[1.68]">
+                      <p class="font-medium">Запрещены:</p>
+                      <ul class="space-y-2">
+                        <li class="flex items-start gap-2.5"><span class="text-burgundy font-bold">•</span><span>оскорбления, травля, провокации и создание конфликтов;</span></li>
+                        <li class="flex items-start gap-2.5"><span class="text-burgundy font-bold">•</span><span>постоянные подколы в адрес одного человека и давление после просьбы прекратить общение.</span></li>
+                      </ul>
+                      <p>Шутки допустимы, пока не нарушают чужие границы.</p>
+                      <div class="border-l-4 border-burgundy bg-paperDark px-4 py-3 text-sm sm:text-[15px]">
+                        <strong class="font-display uppercase tracking-wider text-burgundy">Наказание:</strong> варн; при сильной агрессии, травле или рецидиве — бан.
+                      </div>
+                    </div>
+                  </div>
+                </div>
+              </article>
+
+              <!-- RULE 05 -->
+              <article id="doc2-r05" data-section-title="05. ДИСКРИМИНАЦИЯ И НЕНАВИСТЬ" class="doc-section scroll-target accordion-item open border border-ink bg-paper">
+                <div class="flex items-stretch justify-between">
+                  <button onclick="toggleAccordion('doc2-r05')" class="flex-1 p-5 sm:p-6 text-left flex items-center justify-between gap-4 hover:bg-paperDark/60 transition-colors">
+                    <div class="flex items-center gap-4">
+                      <span class="px-2.5 py-1 bg-burgundy text-paper font-display font-bold text-lg sm:text-xl">05</span>
+                      <h2 class="font-display font-bold text-xl sm:text-2xl uppercase tracking-tight">ДИСКРИМИНАЦИЯ И НЕНАВИСТЬ</h2>
+                    </div>
+                    <span class="accordion-icon font-display text-2xl leading-none select-none">+</span>
+                  </button>
+                  <button onclick="copySectionHash('doc2-r05')" title="Скопировать ссылку" class="px-3.5 border-l border-ink/20 hover:bg-ink hover:text-paper text-[10px] uppercase tracking-[0.12em] transition-colors">
+                    #
+                  </button>
+                </div>
+                <div class="accordion-body">
+                  <div class="accordion-inner">
+                    <div class="px-5 sm:px-6 pb-6 pt-2 border-t border-ink/20 space-y-4 text-[15px] sm:text-base leading-[1.68]">
+                      <p>
+                        Запрещены оскорбления, унижение и дискриминация по признаку национальности, расы, гражданства, религии, языка, пола и других личных характеристик — в том числе в виде «шуток».
+                      </p>
+                      <div class="border-l-4 border-burgundy bg-paperDark px-4 py-3 text-sm sm:text-[15px]">
+                        <strong class="font-display uppercase tracking-wider text-burgundy">Наказание:</strong> варн или бан без предупреждения.
+                      </div>
+                    </div>
+                  </div>
+                </div>
+              </article>
+
+              <!-- RULE 06 -->
+              <article id="doc2-r06" data-section-title="06. ЗАПРЕЩЁННЫЕ ТЕМЫ" class="doc-section scroll-target accordion-item open border border-ink bg-paper">
+                <div class="flex items-stretch justify-between">
+                  <button onclick="toggleAccordion('doc2-r06')" class="flex-1 p-5 sm:p-6 text-left flex items-center justify-between gap-4 hover:bg-paperDark/60 transition-colors">
+                    <div class="flex items-center gap-4">
+                      <span class="px-2.5 py-1 bg-burgundy text-paper font-display font-bold text-lg sm:text-xl">06</span>
+                      <h2 class="font-display font-bold text-xl sm:text-2xl uppercase tracking-tight">ЗАПРЕЩЁННЫЕ ТЕМЫ</h2>
+                    </div>
+                    <span class="accordion-icon font-display text-2xl leading-none select-none">+</span>
+                  </button>
+                  <button onclick="copySectionHash('doc2-r06')" title="Скопировать ссылку" class="px-3.5 border-l border-ink/20 hover:bg-ink hover:text-paper text-[10px] uppercase tracking-[0.12em] transition-colors">
+                    #
+                  </button>
+                </div>
+                <div class="accordion-body">
+                  <div class="accordion-inner">
+                    <div class="px-5 sm:px-6 pb-6 pt-2 border-t border-ink/20 space-y-4 text-[15px] sm:text-base leading-[1.68]">
+                      <p class="font-medium">Запрещены:</p>
+                      <ul class="space-y-2">
+                        <li class="flex items-start gap-2.5"><span class="text-burgundy font-bold">•</span><span>политика и религия (споры, агитация);</span></li>
+                        <li class="flex items-start gap-2.5"><span class="text-burgundy font-bold">•</span><span>пропаганда наркотиков;</span></li>
+                        <li class="flex items-start gap-2.5"><span class="text-burgundy font-bold">•</span><span>обсуждение сексуальных фетишей и «филий»;</span></li>
+                        <li class="flex items-start gap-2.5"><span class="text-burgundy font-bold">•</span><span>темы, целенаправленно провоцирующие конфликт.</span></li>
+                      </ul>
+                      <div class="border-l-4 border-burgundy bg-paperDark px-4 py-3 text-sm sm:text-[15px]">
+                        <strong class="font-display uppercase tracking-wider text-burgundy">Наказание:</strong> удаление + варн (в тяжёлых случаях — бан без предупреждения).
+                      </div>
+                    </div>
+                  </div>
+                </div>
+              </article>
+
+              <!-- RULE 07 -->
+              <article id="doc2-r07" data-section-title="07. КОНФИДЕНЦИАЛЬНОСТЬ И ЛИЧНЫЕ ГРАНИЦЫ" class="doc-section scroll-target accordion-item open border border-ink bg-paper">
+                <div class="flex items-stretch justify-between">
+                  <button onclick="toggleAccordion('doc2-r07')" class="flex-1 p-5 sm:p-6 text-left flex items-center justify-between gap-4 hover:bg-paperDark/60 transition-colors">
+                    <div class="flex items-center gap-4">
+                      <span class="px-2.5 py-1 bg-burgundy text-paper font-display font-bold text-lg sm:text-xl">07</span>
+                      <h2 class="font-display font-bold text-xl sm:text-2xl uppercase tracking-tight">КОНФИДЕНЦИАЛЬНОСТЬ И ЛИЧНЫЕ ГРАНИЦЫ</h2>
+                    </div>
+                    <span class="accordion-icon font-display text-2xl leading-none select-none">+</span>
+                  </button>
+                  <button onclick="copySectionHash('doc2-r07')" title="Скопировать ссылку" class="px-3.5 border-l border-ink/20 hover:bg-ink hover:text-paper text-[10px] uppercase tracking-[0.12em] transition-colors">
+                    #
+                  </button>
+                </div>
+                <div class="accordion-body">
+                  <div class="accordion-inner">
+                    <div class="px-5 sm:px-6 pb-6 pt-2 border-t border-ink/20 space-y-4 text-[15px] sm:text-base leading-[1.68]">
+                      <p class="font-medium">Запрещено без согласия:</p>
+                      <ul class="space-y-2">
+                        <li class="flex items-start gap-2.5"><span class="text-burgundy font-bold">•</span><span>публиковать фото, контакты, скриншоты переписок, голосовые и любые личные данные;</span></li>
+                        <li class="flex items-start gap-2.5"><span class="text-burgundy font-bold">•</span><span>выносить содержание закрытых чатов и личных бесед в общий чат;</span></li>
+                        <li class="flex items-start gap-2.5"><span class="text-burgundy font-bold">•</span><span>навязываться после отказа, преследовать в чатах/ЛС или давить на человека в общем чате.</span></li>
+                      </ul>
+                      <div class="border-l-4 border-burgundy bg-paperDark px-4 py-3 text-sm sm:text-[15px]">
+                        <strong class="font-display uppercase tracking-wider text-burgundy">Наказание:</strong> удаление и/или варн; за слив личных данных — бан.
+                      </div>
+                    </div>
+                  </div>
+                </div>
+              </article>
+
+              <!-- RULE 08 -->
+              <article id="doc2-r08" data-section-title="08. ФОРМАТ ОБЩЕНИЯ" class="doc-section scroll-target accordion-item open border border-ink bg-paper">
+                <div class="flex items-stretch justify-between">
+                  <button onclick="toggleAccordion('doc2-r08')" class="flex-1 p-5 sm:p-6 text-left flex items-center justify-between gap-4 hover:bg-paperDark/60 transition-colors">
+                    <div class="flex items-center gap-4">
+                      <span class="px-2.5 py-1 bg-burgundy text-paper font-display font-bold text-lg sm:text-xl">08</span>
+                      <h2 class="font-display font-bold text-xl sm:text-2xl uppercase tracking-tight">ФОРМАТ ОБЩЕНИЯ</h2>
+                    </div>
+                    <span class="accordion-icon font-display text-2xl leading-none select-none">+</span>
+                  </button>
+                  <button onclick="copySectionHash('doc2-r08')" title="Скопировать ссылку" class="px-3.5 border-l border-ink/20 hover:bg-ink hover:text-paper text-[10px] uppercase tracking-[0.12em] transition-colors">
+                    #
+                  </button>
+                </div>
+                <div class="accordion-body">
+                  <div class="accordion-inner">
+                    <div class="px-5 sm:px-6 pb-6 pt-2 border-t border-ink/20 space-y-3 text-[15px] sm:text-base leading-[1.68]">
+                      <ul class="space-y-2">
+                        <li class="flex items-start gap-2.5"><span class="text-burgundy font-bold">•</span><span>Разговоры на двоих-троих, не интересные остальным, переносите в ЛС.</span></li>
+                        <li class="flex items-start gap-2.5"><span class="text-burgundy font-bold">•</span><span>В общем чате давайте достаточно контекста, чтобы всем был понятен смысл.</span></li>
+                        <li class="flex items-start gap-2.5"><span class="text-burgundy font-bold">•</span><span>Личные конфликты по возможности решайте вне флуда.</span></li>
+                      </ul>
+                    </div>
+                  </div>
+                </div>
+              </article>
+
+              <!-- RULE 09 -->
+              <article id="doc2-r09" data-section-title="09. АДМИНИСТРАЦИЯ И ОБХОД НАКАЗАНИЙ" class="doc-section scroll-target accordion-item open border border-ink bg-paper">
+                <div class="flex items-stretch justify-between">
+                  <button onclick="toggleAccordion('doc2-r09')" class="flex-1 p-5 sm:p-6 text-left flex items-center justify-between gap-4 hover:bg-paperDark/60 transition-colors">
+                    <div class="flex items-center gap-4">
+                      <span class="px-2.5 py-1 bg-burgundy text-paper font-display font-bold text-lg sm:text-xl">09</span>
+                      <h2 class="font-display font-bold text-xl sm:text-2xl uppercase tracking-tight">АДМИНИСТРАЦИЯ И ОБХОД НАКАЗАНИЙ</h2>
+                    </div>
+                    <span class="accordion-icon font-display text-2xl leading-none select-none">+</span>
+                  </button>
+                  <button onclick="copySectionHash('doc2-r09')" title="Скопировать ссылку" class="px-3.5 border-l border-ink/20 hover:bg-ink hover:text-paper text-[10px] uppercase tracking-[0.12em] transition-colors">
+                    #
+                  </button>
+                </div>
+                <div class="accordion-body">
+                  <div class="accordion-inner">
+                    <div class="px-5 sm:px-6 pb-6 pt-2 border-t border-ink/20 space-y-4 text-[15px] sm:text-base leading-[1.68]">
+                      <p class="font-medium">Запрещены:</p>
+                      <ul class="space-y-2">
+                        <li class="flex items-start gap-2.5"><span class="text-burgundy font-bold">•</span><span>выдача себя за администрацию и подделка её оформления;</span></li>
+                        <li class="flex items-start gap-2.5"><span class="text-burgundy font-bold">•</span><span>обход бана через другие аккаунты;</span></li>
+                        <li class="flex items-start gap-2.5"><span class="text-burgundy font-bold">•</span><span>сокрытие нарушений, удаление сообщений для ухода от наказания и провокации других на нарушение правил.</span></li>
+                      </ul>
+                      <p>
+                        Спорные решения и вопросы по наказаниям решаются в ЛС с администрацией, а не публичным конфликтом в чате.
+                      </p>
+                    </div>
+                  </div>
+                </div>
+              </article>
+
+              <!-- RULE 10 -->
+              <article id="doc2-r10" data-section-title="10. СИСТЕМА ВАРНОВ И ЗДРАВЫЙ СМЫСЛ" class="doc-section scroll-target accordion-item open border border-ink bg-ink text-paper">
+                <div class="flex items-stretch justify-between">
+                  <button onclick="toggleAccordion('doc2-r10')" class="flex-1 p-5 sm:p-6 text-left flex items-center justify-between gap-4 hover:bg-[#222222] transition-colors">
+                    <div class="flex items-center gap-4">
+                      <span class="px-2.5 py-1 bg-burgundy text-paper font-display font-bold text-lg sm:text-xl">10</span>
+                      <h2 class="font-display font-bold text-xl sm:text-2xl uppercase tracking-tight">СИСТЕМА ВАРНОВ И ЗДРАВЫЙ СМЫСЛ</h2>
+                    </div>
+                    <span class="accordion-icon font-display text-2xl leading-none select-none">+</span>
+                  </button>
+                  <button onclick="copySectionHash('doc2-r10')" title="Скопировать ссылку" class="px-3.5 border-l border-paper/20 hover:bg-paper hover:text-ink text-[10px] uppercase tracking-[0.12em] transition-colors">
+                    #
+                  </button>
+                </div>
+                <div class="accordion-body">
+                  <div class="accordion-inner">
+                    <div class="px-5 sm:px-6 pb-6 pt-2 border-t border-paper/20 space-y-3 text-[15px] sm:text-base leading-[1.68]">
+                      <ul class="space-y-2.5">
+                        <li class="flex items-start gap-2.5"><span class="text-burgundy font-bold">•</span><span><strong>3 варна = автоматический бан.</strong></span></li>
+                        <li class="flex items-start gap-2.5"><span class="text-burgundy font-bold">•</span><span>За грубые нарушения (дискриминация, слив данных, обход бана) возможен бан без предупреждения.</span></li>
+                        <li class="flex items-start gap-2.5"><span class="text-burgundy font-bold">•</span><span>Срок действия варнов и решения по нестандартным ситуациям определяет администрация исходя из безопасности и атмосферы в чате.</span></li>
+                      </ul>
+                    </div>
+                  </div>
+                </div>
+              </article>
+
+            </div>
+
+            <!-- Bottom Document Switcher Footer -->
+            <div class="border border-ink grid grid-cols-1 sm:grid-cols-2">
+              <button onclick="navigateTo('doc1')" class="p-6 text-left border-b sm:border-b-0 sm:border-r border-ink bg-paper hover:bg-paperDark transition-colors group">
+                <div class="text-[10px] uppercase tracking-[0.16em] text-ink/60 mb-1">← ПРЕДЫДУЩИЙ ДОКУМЕНТ</div>
+                <div class="font-display text-xl uppercase tracking-wide group-hover:text-burgundy transition-colors">01. ACTIVITY &amp; REST</div>
+              </button>
+              <button onclick="navigateTo('doc3')" class="p-6 text-left sm:text-right bg-ink text-paper hover:bg-burgundy transition-colors group">
+                <div class="text-[10px] uppercase tracking-[0.16em] text-ash group-hover:text-paper/80 mb-1">СЛЕДУЮЩИЙ ДОКУМЕНТ →</div>
+                <div class="font-display text-xl uppercase tracking-wide">03. GAMEPLAY &amp; POSTING</div>
+              </button>
+            </div>
+
+          </div>
+        </div>
+      </div>
+    </section>
+
+
+    <!-- ===================================================================
+         SCREEN 4: DOCUMENT 03 — GAMEPLAY & POSTING
+    ==================================================================== -->
+    <section id="view-doc3" class="page-view">
+      <!-- Document Editorial Header -->
+      <div class="bg-ink text-paper border-b border-ink">
+        <div class="max-w-[1440px] mx-auto px-4 lg:px-8 py-8 lg:py-12">
+          <div class="flex flex-wrap items-center justify-between gap-2 text-[11px] uppercase tracking-[0.16em] text-ash pb-4 border-b border-paper/20">
+            <span>DOCUMENT 03 OF 03 // ROLEPLAY &amp; SETTING GUIDE</span>
+            <span>ERA: 1956 // POV: 3RD PERSON</span>
+          </div>
+          <div class="mt-6 grid grid-cols-1 lg:grid-cols-12 gap-6 items-end">
+            <div class="lg:col-span-9">
+              <div class="font-serif italic text-xl sm:text-2xl text-burgundy mb-1">Гайд по игре и оформлению постов</div>
+              <h1 class="font-display font-bold text-3xl sm:text-5xl lg:text-6xl uppercase tracking-tight leading-[1.02]">
+                LOUNY | ГАЙД ПО ИГРЕ И ОФОРМЛЕНИЮ ПОСТОВ
+              </h1>
+            </div>
+            <div class="lg:col-span-3 lg:text-right">
+              <span class="font-display font-bold text-6xl lg:text-7xl text-paper/15 select-none">DOC.03</span>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Document Body with Sticky Sidebar -->
+      <div class="max-w-[1440px] mx-auto px-4 lg:px-8 py-8 lg:py-12">
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-12 items-start">
+
+          <!-- Desktop Left Sticky Sidebar -->
+          <aside class="hidden lg:block lg:col-span-3 sticky top-24 border border-ink bg-paper">
+            <div class="p-4 bg-ink text-paper font-display text-xs tracking-[0.16em] uppercase flex items-center justify-between">
+              <span>СОДЕРЖАНИЕ ГАЙДА</span>
+              <span class="text-burgundy">03</span>
+            </div>
+            <nav id="toc-doc3" class="divide-y divide-ink/15 text-xs font-sans">
+              <a href="#doc3-sec1" data-toc-link="doc3-sec1" class="toc-link block px-4 py-3 hover:bg-paperDark transition-colors">Ⅰ. Бронирование роли</a>
+              <a href="#doc3-sec2" data-toc-link="doc3-sec2" class="toc-link block px-4 py-3 hover:bg-paperDark transition-colors">Ⅱ. Взаимодействие с соролами</a>
+              <a href="#doc3-sec3" data-toc-link="doc3-sec3" class="toc-link block px-4 py-3 hover:bg-paperDark transition-colors">Ⅲ. Стандарты и оформление постов</a>
+              <a href="#doc3-sec4" data-toc-link="doc3-sec4" class="toc-link block px-4 py-3 hover:bg-paperDark transition-colors">Ⅳ. Сеттинг 1956 года и игровой процесс</a>
+            </nav>
+            <div class="p-3 border-t border-ink bg-paperDark/50 flex flex-col gap-2">
+              <button onclick="copyCurrentSectionLink()" class="w-full py-2 px-3 border border-ink bg-paper hover:bg-ink hover:text-paper transition-colors text-[11px] font-display tracking-[0.12em] uppercase text-center">
+                КОПИРОВАТЬ ССЫЛКУ РАЗДЕЛА
+              </button>
+              <button onclick="scrollToTop()" class="w-full py-2 px-3 bg-ink text-paper hover:bg-burgundy transition-colors text-[11px] font-display tracking-[0.12em] uppercase text-center">
+                НАВЕРХ ↑
+              </button>
+            </div>
+          </aside>
+
+          <!-- Main Gameplay Guide Content Column -->
+          <div class="lg:col-span-9 space-y-10">
+
+            <!-- SECTION I: ROLE BOOKING -->
+            <section id="doc3-sec1" data-section-title="Ⅰ. БРОНИРОВАНИЕ РОЛИ" class="doc-section scroll-target border border-ink bg-paper p-6 sm:p-8">
+              <div class="flex flex-wrap items-center justify-between gap-2 pb-4 mb-6 border-b border-ink">
+                <h2 class="font-display font-bold text-2xl sm:text-3xl uppercase tracking-tight flex items-center gap-3">
+                  <span class="text-burgundy">Ⅰ.</span> БРОНИРОВАНИЕ РОЛИ
+                </h2>
+                <button onclick="copySectionHash('doc3-sec1')" title="Скопировать ссылку на раздел" class="px-2.5 py-1 border border-ink/40 hover:border-ink hover:bg-ink hover:text-paper text-[10px] uppercase tracking-[0.14em]">
+                  # ССЫЛКА
+                </button>
+              </div>
+
+              <!-- Key Numbers Strip -->
+              <div class="grid grid-cols-1 sm:grid-cols-3 border border-ink divide-y sm:divide-y-0 sm:divide-x divide-ink mb-6 bg-paperDark/50">
+                <div class="p-4">
+                  <div class="text-[10px] uppercase tracking-[0.16em] text-ink/60">БОТ БРОНИ</div>
+                  <div class="font-display text-xl text-burgundy mt-0.5">@louny_ju_bot</div>
+                </div>
+                <div class="p-4">
+                  <div class="text-[10px] uppercase tracking-[0.16em] text-ink/60">СРОК БРОНИ</div>
+                  <div class="font-display text-xl text-ink mt-0.5">4 ДНЯ (96 ЧАСОВ)</div>
+                </div>
+                <div class="p-4">
+                  <div class="text-[10px] uppercase tracking-[0.16em] text-ink/60">ОТСРОЧКА</div>
+                  <div class="font-display text-xl text-ink mt-0.5">+ 24 ЧАСА</div>
+                </div>
+              </div>
+
+              <ul class="space-y-3.5 text-[15px] sm:text-base leading-[1.68]">
+                <li class="flex items-start gap-3">
+                  <span class="text-burgundy font-bold">•</span>
+                  <span>Бронь оформляется через бота <strong>@louny_ju_bot</strong> на <strong>4 дня (96 часов)</strong>.</span>
+                </li>
+                <li class="flex items-start gap-3">
+                  <span class="text-burgundy font-bold">•</span>
+                  <span>Анкету можно писать сразу после брони.</span>
+                </li>
+                <li class="flex items-start gap-3">
+                  <span class="text-burgundy font-bold">•</span>
+                  <span>Доступна отсрочка на <strong>24 часа</strong> (достаточно предупредить администрацию). Дальнейшее продление — только по уважительной причине через ЛС до истечения срока.</span>
+                </li>
+              </ul>
+            </section>
+
+            <!-- SECTION II: INTERACTION WITH ROLEPLAY PARTNERS -->
+            <section id="doc3-sec2" data-section-title="Ⅱ. ВЗАИМОДЕЙСТВИЕ С СОРОЛАМИ" class="doc-section scroll-target border border-ink bg-paper p-6 sm:p-8">
+              <div class="flex flex-wrap items-center justify-between gap-2 pb-4 mb-6 border-b border-ink">
+                <h2 class="font-display font-bold text-2xl sm:text-3xl uppercase tracking-tight flex items-center gap-3">
+                  <span class="text-burgundy">Ⅱ.</span> ВЗАИМОДЕЙСТВИЕ С СОРОЛАМИ
+                </h2>
+                <button onclick="copySectionHash('doc3-sec2')" title="Скопировать ссылку на раздел" class="px-2.5 py-1 border border-ink/40 hover:border-ink hover:bg-ink hover:text-paper text-[10px] uppercase tracking-[0.14em]">
+                  # ССЫЛКА
+                </button>
+              </div>
+
+              <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+                <div class="border border-ink/30 p-5 bg-paperDark/30">
+                  <div class="font-display text-sm uppercase tracking-[0.14em] text-burgundy font-bold mb-2">ПОИСК</div>
+                  <p class="text-[15px] leading-[1.65]">
+                    Поиск: игрок ищет соигрока сам (через флуд или анкеты поиска). Если не получается — администрация поможет подобрать пару или прорекламирует заявку.
+                  </p>
+                </div>
+
+                <div class="border border-ink/30 p-5 bg-paperDark/30">
+                  <div class="font-display text-sm uppercase tracking-[0.14em] text-burgundy font-bold mb-2">АКТИВНОСТЬ БЕЗ ИГРЫ</div>
+                  <p class="text-[15px] leading-[1.65]">
+                    Активность без игры: пока вы в поиске или ваш единственный сорол в ресте, действует норма флуда (140 сообщений за цикл). Если есть другие активные ветки — норма стандартная.
+                  </p>
+                </div>
+
+                <div class="border border-ink/30 p-5 bg-paperDark/30">
+                  <div class="font-display text-sm uppercase tracking-[0.14em] text-burgundy font-bold mb-2">НЕСКОЛЬКО ВЕТОК И ОЧЕРЕДЬ</div>
+                  <p class="text-[15px] leading-[1.65]">
+                    Несколько веток и очередь: активность отслеживается по каждой ветке отдельно. При игре от 3 человек порядок постов фиксируется в первом посте; администрация вмешивается только при спорах.
+                  </p>
+                </div>
+
+                <div class="border border-ink/30 p-5 bg-paperDark/30">
+                  <div class="font-display text-sm uppercase tracking-[0.14em] text-burgundy font-bold mb-2">ЭТИКА</div>
+                  <p class="text-[15px] leading-[1.65]">
+                    Этика: если задерживаете пост — предупредите сорола. Игнорирование партнёра при активной флуд деятельности приравнивается к токсичному поведению.
+                  </p>
+                </div>
+              </div>
+            </section>
+
+            <!-- SECTION III: POST STANDARDS & FORMATTING -->
+            <section id="doc3-sec3" data-section-title="Ⅲ. СТАНДАРТЫ И ОФОРМЛЕНИЕ ПОСТОВ" class="doc-section scroll-target border border-ink bg-paper p-6 sm:p-8">
+              <div class="flex flex-wrap items-center justify-between gap-2 pb-4 mb-6 border-b border-ink">
+                <h2 class="font-display font-bold text-2xl sm:text-3xl uppercase tracking-tight flex items-center gap-3">
+                  <span class="text-burgundy">Ⅲ.</span> СТАНДАРТЫ И ОФОРМЛЕНИЕ ПОСТОВ
+                </h2>
+                <button onclick="copySectionHash('doc3-sec3')" title="Скопировать ссылку на раздел" class="px-2.5 py-1 border border-ink/40 hover:border-ink hover:bg-ink hover:text-paper text-[10px] uppercase tracking-[0.14em]">
+                  # ССЫЛКА
+                </button>
+              </div>
+
+              <div class="space-y-4 text-[15px] sm:text-base leading-[1.68]">
+                <div class="p-4 border border-ink/25 flex items-start gap-3">
+                  <span class="text-burgundy font-bold">•</span>
+                  <div>
+                    <strong>Повествование:</strong> строго от 3-го лица, минимальный объём — 120 слов (на исправление даётся 24 часа после замечания).
+                  </div>
+                </div>
+
+                <div class="p-4 border-l-4 border-burgundy bg-paperDark flex items-start gap-3">
+                  <span class="text-burgundy font-bold">•</span>
+                  <div>
+                    <strong>Игровая логика:</strong> запрещены Мэри/Марти Сью, неуязвимость, управление чужим персонажем (его мыслями, действиями, ранением или убийством) без согласия игрока. <span class="font-semibold text-burgundy">Наказание: 2 варна.</span>
+                  </div>
+                </div>
+
+                <div class="p-4 border border-ink/25 flex items-start gap-3">
+                  <span class="text-burgundy font-bold">•</span>
+                  <div>
+                    <strong>Обязательные теги в шапке:</strong> <code class="px-1.5 py-0.5 bg-ink text-paper text-sm">#ИмяПерсонажа</code> и <code class="px-1.5 py-0.5 bg-ink text-paper text-sm">#НазваниеВетки</code> (название придумывают соролы).
+                  </div>
+                </div>
+
+                <div class="p-4 border border-ink/25 flex items-start gap-3">
+                  <span class="text-burgundy font-bold">•</span>
+                  <div>
+                    <strong>Контент 18+:</strong> при наличии жестокости или откровенных сцен ставится тег <code class="px-1.5 py-0.5 bg-burgundy text-paper text-sm">#18+</code>, а сам текст скрывается под спойлер Telegram.
+                  </div>
+                </div>
+
+                <div class="p-4 border border-ink/25 flex items-start gap-3">
+                  <span class="text-burgundy font-bold">•</span>
+                  <div>
+                    <strong>Визуал и шрифт:</strong> в шапке можно использовать декоративные шрифты, эмодзи, дату и локацию, но основной текст и теги пишутся только стандартным шрифтом (для работы поиска).
+                  </div>
+                </div>
+              </div>
+            </section>
+
+            <!-- SECTION IV: 1956 SETTING & GAMEPLAY -->
+            <section id="doc3-sec4" data-section-title="Ⅳ. СЕТТИНГ 1956 ГОДА И ИГРОВОЙ ПРОЦЕСС" class="doc-section scroll-target border border-ink bg-ink text-paper p-6 sm:p-8">
+              <div class="flex flex-wrap items-center justify-between gap-2 pb-4 mb-6 border-b border-paper/25">
+                <h2 class="font-display font-bold text-2xl sm:text-3xl uppercase tracking-tight flex items-center gap-3">
+                  <span class="text-burgundy">Ⅳ.</span> СЕТТИНГ 1956 ГОДА И ИГРОВОЙ ПРОЦЕСС
+                </h2>
+                <button onclick="copySectionHash('doc3-sec4')" title="Скопировать ссылку на раздел" class="px-2.5 py-1 border border-paper/40 hover:bg-paper hover:text-ink text-[10px] uppercase tracking-[0.14em]">
+                  # ССЫЛКА
+                </button>
+              </div>
+
+              <div class="space-y-6 text-[15px] sm:text-base leading-[1.68]">
+                <div class="p-5 border border-paper/25 bg-[#1f1f1f]">
+                  <div class="font-display text-sm uppercase tracking-[0.15em] text-burgundy font-bold mb-2">
+                    ИСТОРИЧЕСКАЯ ДОСТОВЕРНОСТЬ // 1956
+                  </div>
+                  <p>
+                    <strong>Достоверность:</strong> сюжет разворачивается в 1956 году. Запрещены технологии будущего (интернет, мобильная связь, ПК и т. д. — используйте стационарные телефоны, телеграммы, письма) и современные детали на прикрепляемых артах/фото. <span class="text-ash font-semibold">Наказание: варн и замена медиа.</span>
+                  </p>
+                </div>
+
+                <div class="p-5 border border-paper/25 bg-[#1f1f1f]">
+                  <div class="font-display text-sm uppercase tracking-[0.15em] text-burgundy font-bold mb-2">
+                    НЕИГРОВЫЕ ПЕРСОНАЖИ И ПОСЛЕДСТВИЯ
+                  </div>
+                  <p>
+                    <strong>NPC:</strong> эпизодических персонажей (официантов, прохожих) можно вводить свободно. Убийство важных NPC обговаривается с соролом (перестрелки, преступления, скандалы) и это влияет на мир — привлекают полицию, портят репутацию и могут попасть в выпуски газеты проекта.
+                  </p>
+                </div>
+              </div>
+            </section>
+
+            <!-- Bottom Document Switcher Footer -->
+            <div class="border border-ink grid grid-cols-1 sm:grid-cols-2">
+              <button onclick="navigateTo('doc2')" class="p-6 text-left border-b sm:border-b-0 sm:border-r border-ink bg-paper hover:bg-paperDark transition-colors group">
+                <div class="text-[10px] uppercase tracking-[0.16em] text-ink/60 mb-1">← ПРЕДЫДУЩИЙ ДОКУМЕНТ</div>
+                <div class="font-display text-xl uppercase tracking-wide group-hover:text-burgundy transition-colors">02. COMMUNITY RULES</div>
+              </button>
+              <button onclick="navigateTo('home')" class="p-6 text-left sm:text-right bg-ink text-paper hover:bg-burgundy transition-colors group">
+                <div class="text-[10px] uppercase tracking-[0.16em] text-ash group-hover:text-paper/80 mb-1">НА ГЛАВНУЮ ОБЛОЖКУ →</div>
+                <div class="font-display text-xl uppercase tracking-wide">00. LOUNY RULEBOOK</div>
+              </button>
+            </div>
+
+          </div>
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- =====================================================================
+       GLOBAL SEARCH MODAL OVERLAY
+  ====================================================================== -->
+  <div id="searchModal" class="hidden fixed inset-0 z-[100] bg-ink/80 backdrop-blur-[2px] flex items-start justify-center pt-6 sm:pt-16 px-4">
+    <div class="w-full max-w-3xl bg-paper border-2 border-ink flex flex-col max-h-[85vh]">
+      <!-- Modal Top Header -->
+      <div class="p-4 bg-ink text-paper flex items-center justify-between border-b border-ink">
+        <div class="flex items-center gap-2.5">
+          <span class="w-2.5 h-2.5 bg-burgundy inline-block"></span>
+          <span class="font-display text-sm tracking-[0.16em] uppercase">АРХИВНЫЙ ПОИСК ПО ВСЕМ ДОКУМЕНТАМ</span>
+        </div>
+        <button onclick="closeSearch()" class="px-2.5 py-1 border border-paper/40 hover:bg-paper hover:text-ink text-xs font-display tracking-[0.12em] uppercase">
+          ЗАКРЫТЬ [ESC]
+        </button>
+      </div>
+
+      <!-- Search Input Field -->
+      <div class="p-4 border-b border-ink bg-paper">
+        <div class="relative flex items-center">
+          <input
+            id="searchInput"
+            type="text"
+            placeholder="Введите запрос (например: 120 слов, рест, 1956, чистка, 3 варна, @louny_ju_bot)..."
+            oninput="handleSearchInput(this.value)"
+            class="w-full px-4 py-3.5 pr-20 bg-paperDark border border-ink text-ink placeholder-ink/50 font-sans text-sm sm:text-base focus:outline-none focus:border-burgundy"
+          />
+          <button id="clearSearchBtn" onclick="clearSearch()" class="hidden absolute right-3 px-2 py-1 text-[11px] font-display uppercase tracking-wider text-burgundy hover:underline">
+            ОЧИСТИТЬ
+          </button>
+        </div>
+        <div class="mt-2.5 flex flex-wrap items-center gap-2 text-[11px] text-ink/70">
+          <span class="uppercase tracking-wider">Быстрые запросы:</span>
+          <button onclick="quickSearch('120 слов')" class="px-2 py-0.5 border border-ink/30 hover:border-ink hover:bg-ink hover:text-paper transition-colors">120 слов</button>
+          <button onclick="quickSearch('рест')" class="px-2 py-0.5 border border-ink/30 hover:border-ink hover:bg-ink hover:text-paper transition-colors">рест</button>
+          <button onclick="quickSearch('чистка')" class="px-2 py-0.5 border border-ink/30 hover:border-ink hover:bg-ink hover:text-paper transition-colors">чистка</button>
+          <button onclick="quickSearch('варн')" class="px-2 py-0.5 border border-ink/30 hover:border-ink hover:bg-ink hover:text-paper transition-colors">варн</button>
+          <button onclick="quickSearch('1956')" class="px-2 py-0.5 border border-ink/30 hover:border-ink hover:bg-ink hover:text-paper transition-colors">1956</button>
+        </div>
+      </div>
+
+      <!-- Search Results Area -->
+      <div id="searchResultsContainer" class="overflow-y-auto divide-y divide-ink/20 flex-1">
+        <div class="p-8 text-center text-ink/60 font-serif italic text-xl">
+          Начните вводить слово или число для мгновенного поиска по всем трём регламентам LOUNY...
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- =====================================================================
+       MINIMALIST TOAST NOTIFICATION BANNER
+  ====================================================================== -->
+  <div id="toastBanner" class="fixed bottom-5 right-5 z-[110] hidden bg-ink text-paper border border-paper/30 px-5 py-3.5 flex items-center gap-3 max-w-[90vw]">
+    <span class="w-2.5 h-2.5 bg-burgundy inline-block shrink-0"></span>
+    <span id="toastMessage" class="font-display text-xs sm:text-sm tracking-[0.14em] uppercase">ССЫЛКА НА РАЗДЕЛ СКОПИРОВАНА</span>
+  </div>
+
+  <!-- =====================================================================
+       FLOATING BACK TO TOP BUTTON (Mobile & Desktop Convenience)
+  ====================================================================== -->
+  <button id="floatingTopBtn" onclick="scrollToTop()" aria-label="Наверх" class="hidden fixed bottom-5 left-5 z-40 px-3.5 py-2.5 bg-ink text-paper border border-paper/30 hover:bg-burgundy transition-colors font-display text-xs tracking-[0.14em] uppercase">
+    ↑ НАВЕРХ
+  </button>
+
+
+  <!-- =====================================================================
+       APPLICATION JAVASCRIPT (ROUTER, SEARCH, SCROLL-SPY, CLIPBOARD)
+  ====================================================================== -->
+  <script>
+    // Current Active View State
+    let currentView = 'home';
+    let currentActiveSectionId = '';
+    let searchIndex = [];
+
+    // Map section IDs to their parent document views
+    const sectionToDocMap = {
+      'doc1-sec1': 'doc1',
+      'doc1-sec2': 'doc1',
+      'doc1-sec3': 'doc1',
+      'doc1-sec4': 'doc1',
+      'doc1-sec5': 'doc1',
+      'doc1-sec6': 'doc1',
+      'doc1-sec7': 'doc1',
+      'doc2-r01': 'doc2',
+      'doc2-r02': 'doc2',
+      'doc2-r03': 'doc2',
+      'doc2-r04': 'doc2',
+      'doc2-r05': 'doc2',
+      'doc2-r06': 'doc2',
+      'doc2-r07': 'doc2',
+      'doc2-r08': 'doc2',
+      'doc2-r09': 'doc2',
+      'doc2-r10': 'doc2',
+      'doc3-sec1': 'doc3',
+      'doc3-sec2': 'doc3',
+      'doc3-sec3': 'doc3',
+      'doc3-sec4': 'doc3',
+    };
+
+    const docNames = {
+      doc1: '01. ACTIVITY & REST',
+      doc2: '02. COMMUNITY RULES',
+      doc3: '03. GAMEPLAY & POSTING',
+    };
+
+    // Build Search Index directly from the DOM sections (guarantees 100% verbatim accuracy)
+    function buildSearchIndex() {
+      searchIndex = [];
+      const sections = document.querySelectorAll('.doc-section');
+      sections.forEach((sec) => {
+        const id = sec.id;
+        const docId = sectionToDocMap[id];
+        const title = sec.getAttribute('data-section-title') || id;
+        // Extract clean text without button labels
+        const clone = sec.cloneNode(true);
+        clone.querySelectorAll('button').forEach((b) => b.remove());
+        const rawText = clone.textContent.replace(/\s+/g, ' ').trim();
+
+        searchIndex.push({
+          id,
+          docId,
+          docTitle: docNames[docId] || '',
+          title,
+          text: rawText,
+          textLower: rawText.toLowerCase(),
+          titleLower: title.toLowerCase(),
+        });
+      });
+    }
+
+    // Navigate between the 4 main views ('home', 'doc1', 'doc2', 'doc3')
+    function navigateTo(viewName, targetSectionId = null, updateHash = true) {
+      if (!['home', 'doc1', 'doc2', 'doc3'].includes(viewName)) {
+        viewName = 'home';
+      }
+
+      currentView = viewName;
+
+      // Hide all views, show selected view
+      document.querySelectorAll('.page-view').forEach((el) => {
+        el.classList.remove('active');
+      });
+      const activeEl = document.getElementById(`view-${viewName}`);
+      if (activeEl) {
+        activeEl.classList.add('active');
+      }
+
+      // Update Desktop Nav Tabs styling
+      document.querySelectorAll('.nav-tab').forEach((btn) => {
+        const isMatch = btn.getAttribute('data-nav') === viewName;
+        if (isMatch) {
+          btn.classList.add('bg-ink', 'text-paper');
+          btn.classList.remove('text-ink', 'hover:bg-paperDark');
+        } else {
+          btn.classList.remove('bg-ink', 'text-paper');
+          btn.classList.add('text-ink', 'hover:bg-paperDark');
+        }
+      });
+
+      // Update Mobile Nav Tabs styling
+      document.querySelectorAll('.mobile-nav-tab').forEach((btn) => {
+        const isMatch = btn.getAttribute('data-nav-mobile') === viewName;
+        if (isMatch) {
+          btn.classList.add('bg-ink', 'text-paper');
+        } else {
+          btn.classList.remove('bg-ink', 'text-paper');
+        }
+      });
+
+      // Configure Mobile Sticky TOC Bar
+      const mobileTocBar = document.getElementById('mobileTocBar');
+      if (viewName === 'home') {
+        mobileTocBar.classList.add('hidden');
+      } else {
+        mobileTocBar.classList.remove('hidden');
+        populateMobileToc(viewName);
+      }
+
+      // Handle URL Hash & Scrolling
+      if (targetSectionId) {
+        if (updateHash) {
+          history.replaceState(null, '', `#${targetSectionId}`);
+        }
+        setTimeout(() => {
+          jumpToSection(targetSectionId);
+        }, 60);
+      } else {
+        if (updateHash) {
+          history.replaceState(null, '', viewName === 'home' ? '#' : `#${viewName}`);
+        }
+        window.scrollTo({ top: 0, behavior: 'smooth' });
+        // Set default first section active for TOC
+        const firstSec = document.querySelector(`#view-${viewName} .doc-section`);
+        if (firstSec) {
+          setActiveTocItem(firstSec.id);
+        }
+      }
+    }
+
+    // Populate Mobile Collapsible TOC Dropdown for active document
+    function populateMobileToc(docId) {
+      const dropdown = document.getElementById('mobileTocDropdown');
+      const label = document.getElementById('mobileActiveSectionLabel');
+      dropdown.innerHTML = '';
+      dropdown.classList.add('hidden');
+      document.getElementById('mobileTocArrow').textContent = 'РАЗДЕЛЫ ▾';
+
+      const sections = document.querySelectorAll(`#view-${docId} .doc-section`);
+      sections.forEach((sec, idx) => {
+        const title = sec.getAttribute('data-section-title');
+        if (idx === 0) {
+          label.textContent = title;
+        }
+        const btn = document.createElement('button');
+        btn.className = 'w-full text-left px-4 py-3 text-xs font-sans hover:bg-paperDark flex items-center justify-between';
+        btn.setAttribute('data-mobile-toc-link', sec.id);
+        btn.innerHTML = `<span>${title}</span><span class="text-burgundy">↓</span>`;
+        btn.onclick = () => {
+          toggleMobileToc(false);
+          jumpToSection(sec.id);
+        };
+        dropdown.appendChild(btn);
+      });
+    }
+
+    // Toggle Mobile TOC Dropdown
+    function toggleMobileToc(forceState = null) {
+      const dropdown = document.getElementById('mobileTocDropdown');
+      const arrow = document.getElementById('mobileTocArrow');
+      const isHidden = dropdown.classList.contains('hidden');
+      const shouldOpen = forceState !== null ? forceState : isHidden;
+
+      if (shouldOpen) {
+        dropdown.classList.remove('hidden');
+        arrow.textContent = 'ЗАКРЫТЬ ▴';
+      } else {
+        dropdown.classList.add('hidden');
+        arrow.textContent = 'РАЗДЕЛЫ ▾';
+      }
+    }
+
+    // Toggle Mobile Navigation Drawer
+    function toggleMobileMenu(forceState = null) {
+      const drawer = document.getElementById('mobileDrawer');
+      const label = document.getElementById('mobileMenuLabel');
+      const isHidden = drawer.classList.contains('hidden');
+      const shouldOpen = forceState !== null ? forceState : isHidden;
+
+      if (shouldOpen) {
+        drawer.classList.remove('hidden');
+        label.textContent = 'ЗАКРЫТЬ';
+      } else {
+        drawer.classList.add('hidden');
+        label.textContent = 'МЕНЮ';
+      }
+    }
+
+    // Jump smoothly to a specific section ID, expand if accordion, and flash highlight
+    function jumpToSection(sectionId) {
+      const target = document.getElementById(sectionId);
+      if (!target) return;
+
+      // If it's a collapsible rule accordion, ensure it is open
+      if (target.classList.contains('accordion-item')) {
+        target.classList.add('open');
+      }
+
+      target.scrollIntoView({ behavior: 'smooth', block: 'start' });
+      setActiveTocItem(sectionId);
+      history.replaceState(null, '', `#${sectionId}`);
+
+      target.classList.remove('section-flash');
+      void target.offsetWidth; // trigger reflow
+      target.classList.add('section-flash');
+    }
+
+    // Update Active Indicator in Desktop Sidebar & Mobile TOC Bar
+    function setActiveTocItem(sectionId) {
+      currentActiveSectionId = sectionId;
+
+      document.querySelectorAll('.toc-link').forEach((link) => {
+        if (link.getAttribute('data-toc-link') === sectionId) {
+          link.classList.add('bg-burgundy', 'text-paper', 'font-semibold');
+          link.classList.remove('hover:bg-paperDark');
+        } else {
+          link.classList.remove('bg-burgundy', 'text-paper', 'font-semibold');
+          link.classList.add('hover:bg-paperDark');
+        }
+      });
+
+      const secEl = document.getElementById(sectionId);
+      if (secEl) {
+        const title = secEl.getAttribute('data-section-title');
+        const mobileLabel = document.getElementById('mobileActiveSectionLabel');
+        if (mobileLabel && title) {
+          mobileLabel.textContent = title;
+        }
+      }
+    }
+
+    // Scroll-Spy Listener to highlight active section while reading
+    function setupScrollSpy() {
+      window.addEventListener('scroll', () => {
+        // Floating Back-To-Top button visibility
+        const topBtn = document.getElementById('floatingTopBtn');
+        if (window.scrollY > 450) {
+          topBtn.classList.remove('hidden');
+        } else {
+          topBtn.classList.add('hidden');
+        }
+
+        if (currentView === 'home') return;
+
+        const sections = document.querySelectorAll(`#view-${currentView} .doc-section`);
+        let activeId = null;
+        const offsetThreshold = 170;
+
+        sections.forEach((sec) => {
+          const rect = sec.getBoundingClientRect();
+          if (rect.top <= offsetThreshold) {
+            activeId = sec.id;
+          }
+        });
+
+        if (!activeId && sections.length > 0) {
+          activeId = sections[0].id;
+        }
+
+        if (activeId && activeId !== currentActiveSectionId) {
+          setActiveTocItem(activeId);
+        }
+      }, { passive: true });
+    }
+
+    // Accordion Toggle for Community Rules (Doc 02)
+    function toggleAccordion(ruleId) {
+      const item = document.getElementById(ruleId);
+      if (item) {
+        item.classList.toggle('open');
+      }
+    }
+
+    function setAllAccordions(expand) {
+      document.querySelectorAll('#rulesAccordionList .accordion-item').forEach((item) => {
+        if (expand) {
+          item.classList.add('open');
+        } else {
+          item.classList.remove('open');
+        }
+      });
+    }
+
+    // Clipboard Helper (using textarea + execCommand for reliable iframe/Telegram compatibility)
+    function copyTextToClipboard(text, toastMsg) {
+      const textarea = document.createElement('textarea');
+      textarea.value = text;
+      textarea.style.position = 'fixed';
+      textarea.style.left = '-9999px';
+      document.body.appendChild(textarea);
+      textarea.select();
+      try {
+        document.execCommand('copy');
+        showToast(toastMsg);
+      } catch (err) {
+        showToast('НЕ УДАЛОСЬ СКОПИРОВАТЬ');
+      }
+      document.body.removeChild(textarea);
+    }
+
+    function copySectionHash(sectionId) {
+      const baseUrl = window.location.href.split('#')[0];
+      const fullUrl = `${baseUrl}#${sectionId}`;
+      history.replaceState(null, '', `#${sectionId}`);
+      copyTextToClipboard(fullUrl, 'ССЫЛКА НА РАЗДЕЛ СКОПИРОВАНА');
+    }
+
+    function copyCurrentSectionLink() {
+      if (currentActiveSectionId) {
+        copySectionHash(currentActiveSectionId);
+      } else {
+        const baseUrl = window.location.href.split('#')[0];
+        copyTextToClipboard(`${baseUrl}#${currentView}`, 'ССЫЛКА НА ДОКУМЕНТ СКОПИРОВАНА');
+      }
+    }
+
+    function copyRestTemplate() {
+      const template = `1. Ник / персонаж\n2. Срок (с какого по какое число)\n3. Вид реста (полный / от ролевой / от флуда)\n4. Причина (кратко)`;
+      copyTextToClipboard(template, 'ШАБЛОН АНКЕТЫ ДЛЯ РЕСТА СКОПИРОВАН');
+    }
+
+    // Toast Notification Banner
+    let toastTimeout = null;
+    function showToast(message) {
+      const banner = document.getElementById('toastBanner');
+      const msgEl = document.getElementById('toastMessage');
+      msgEl.textContent = message;
+      banner.classList.remove('hidden');
+
+      if (toastTimeout) clearTimeout(toastTimeout);
+      toastTimeout = setTimeout(() => {
+        banner.classList.add('hidden');
+      }, 2800);
+    }
+
+    // Scroll to Top
+    function scrollToTop() {
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    }
+
+    // =====================================================================
+    // FULL-TEXT SEARCH LOGIC
+    // =====================================================================
+    function openSearch() {
+      const modal = document.getElementById('searchModal');
+      modal.classList.remove('hidden');
+      const input = document.getElementById('searchInput');
+      setTimeout(() => input.focus(), 50);
+    }
+
+    function closeSearch() {
+      document.getElementById('searchModal').classList.add('hidden');
+    }
+
+    function clearSearch() {
+      const input = document.getElementById('searchInput');
+      input.value = '';
+      handleSearchInput('');
+      input.focus();
+    }
+
+    function quickSearch(term) {
+      const input = document.getElementById('searchInput');
+      input.value = term;
+      handleSearchInput(term);
+      input.focus();
+    }
+
+    function escapeHtml(str) {
+      return str
+        .replace(/&/g, '&amp;')
+        .replace(/</g, '&lt;')
+        .replace(/>/g, '&gt;')
+        .replace(/"/g, '&quot;');
+    }
+
+    function highlightMatch(text, query) {
+      if (!query) return escapeHtml(text);
+      const safeQuery = query.replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
+      const regex = new RegExp(`(${safeQuery})`, 'gi');
+      return escapeHtml(text).replace(regex, '<mark class="editorial-mark">$1</mark>');
+    }
+
+    function handleSearchInput(rawQuery) {
+      const query = rawQuery.trim();
+      const container = document.getElementById('searchResultsContainer');
+      const clearBtn = document.getElementById('clearSearchBtn');
+
+      if (query.length > 0) {
+        clearBtn.classList.remove('hidden');
+      } else {
+        clearBtn.classList.add('hidden');
+        container.innerHTML = `
+          <div class="p-8 text-center text-ink/60 font-serif italic text-xl">
+            Начните вводить слово или число для мгновенного поиска по всем трём регламентам LOUNY...
+          </div>`;
+        return;
+      }
+
+      const qLower = query.toLowerCase();
+      const matches = searchIndex.filter(
+        (item) => item.titleLower.includes(qLower) || item.textLower.includes(qLower)
+      );
+
+      if (matches.length === 0) {
+        container.innerHTML = `
+          <div class="p-8 text-center">
+            <div class="font-display text-lg uppercase tracking-wider text-ink">СОВПАДЕНИЙ НЕ НАЙДЕНО</div>
+            <p class="text-sm text-ink/65 mt-1">Попробуйте изменить запрос или проверьте написание.</p>
+          </div>`;
+        return;
+      }
+
+      container.innerHTML = matches
+        .map((item) => {
+          // Extract snippet around match
+          const idx = item.textLower.indexOf(qLower);
+          let snippet = item.text;
+          if (idx !== -1) {
+            const start = Math.max(0, idx - 65);
+            const end = Math.min(item.text.length, idx + query.length + 115);
+            snippet = (start > 0 ? '…' : '') + item.text.slice(start, end) + (end < item.text.length ? '…' : '');
+          } else if (snippet.length > 180) {
+            snippet = snippet.slice(0, 180) + '…';
+          }
+
+          return `
+            <button onclick="selectSearchResult('${item.docId}', '${item.id}')" class="w-full text-left p-4 sm:p-5 hover:bg-paperDark transition-colors block group">
+              <div class="flex items-center justify-between gap-2 text-[10px] uppercase tracking-[0.16em] text-burgundy font-semibold mb-1">
+                <span>${escapeHtml(item.docTitle)}</span>
+                <span class="text-ink/50 group-hover:text-ink">ПЕРЕЙТИ →</span>
+              </div>
+              <div class="font-display text-lg uppercase tracking-tight text-ink mb-1.5">
+                ${highlightMatch(item.title, query)}
+              </div>
+              <p class="text-xs sm:text-sm text-ink/80 leading-relaxed font-sans">
+                ${highlightMatch(snippet, query)}
+              </p>
+            </button>
+          `;
+        })
+        .join('');
+    }
+
+    function selectSearchResult(docId, sectionId) {
+      closeSearch();
+      navigateTo(docId, sectionId);
+    }
+
+    // Keyboard Shortcuts ('/' or Ctrl+K to open search, Escape to close)
+    document.addEventListener('keydown', (e) => {
+      const modal = document.getElementById('searchModal');
+      const isModalOpen = !modal.classList.contains('hidden');
+
+      if (e.key === 'Escape' && isModalOpen) {
+        closeSearch();
+        return;
+      }
+
+      if ((e.key === '/' || ((e.ctrlKey || e.metaKey) && e.key.toLowerCase() === 'k')) && !isModalOpen) {
+        const activeTag = document.activeElement.tagName.toLowerCase();
+        if (activeTag !== 'input' && activeTag !== 'textarea') {
+          e.preventDefault();
+          openSearch();
+        }
+      }
+    });
+
+    // Close search modal on backdrop click
+    document.getElementById('searchModal').addEventListener('click', (e) => {
+      if (e.target.id === 'searchModal') {
+        closeSearch();
+      }
+    });
+
+    // Handle initial load with URL hash routing
+    function handleInitialRoute() {
+      const rawHash = window.location.hash.replace('#', '').trim();
+      if (!rawHash) {
+        navigateTo('home', null, false);
+        return;
+      }
+
+      if (['home', 'doc1', 'doc2', 'doc3'].includes(rawHash)) {
+        navigateTo(rawHash, null, false);
+      } else if (sectionToDocMap[rawHash]) {
+        navigateTo(sectionToDocMap[rawHash], rawHash, false);
+      } else {
+        navigateTo('home', null, false);
+      }
+    }
+
+    // Initialize Application
+    window.addEventListener('DOMContentLoaded', () => {
+      buildSearchIndex();
+      setupScrollSpy();
+      handleInitialRoute();
+    });
+
+    window.addEventListener('hashchange', handleInitialRoute);
+  </script>
+</body>
+</html>
